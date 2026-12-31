@@ -22,7 +22,7 @@
 To be implemented incrementally starting in `CHEF-006`/`CHEF-007`:
 1. **Secret & Hygiene Check:** Verify no `.env` files, private keys, or hardcoded tokens are committed; validate JSON/Markdown formatting.
 2. **Backend Job (`ubuntu-latest`, Java 21):** Execute `./mvnw -B verify` (compilation, unit tests, Flyway + Testcontainers PostgreSQL 18 integration tests).
-3. **Frontend Job (`ubuntu-latest`, Node 24 LTS):** Execute `npm ci`, lint, i18n key-parity check, unit tests, and production Web bundle build (`ng build --configuration production`).
+3. **Frontend Job (`ubuntu-latest`, Node 24 LTS):** Execute `npm ci`, lint, i18n key-parity check, unit tests, and production Web bundle build (`ng build chef-app` and `ng build chef-backoffice`, released separately), and a check that the player bundle contains no administrative code.
 4. **Android Build Check (`CHEF-021`+):** Sync Capacitor web assets (`npx cap sync android`) and assemble debug APK/AAB via Android Gradle Wrapper (`./gradlew assembleDebug`).
 
 ---

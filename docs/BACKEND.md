@@ -19,33 +19,13 @@
 
 ## 2. Package-by-Feature Organization
 
-Base package: `com.whowantstobeachef.api` (preliminary identifier; confirm during `CHEF-004`/`CHEF-006`).
-
-```text
-com.whowantstobeachef.api
-├── auth/                  # Guest tokens, registration, JWT/refresh, guest migration
-├── profile/               # User profiles, preferences, avatars, summary stats
-├── recipe/                # Countries, regions, recipes, portion scaling, allergens, nutrition
-├── learning/              # Regional paths, recipe unlocking, mastery progression
-├── quiz/                  # Question polymorphic models, session lifecycle, evaluation
-├── multiplayer/           # Matchmaking, friend invites, turn state machine, expiration
-├── leaderboard/           # XP & competitive rating rankings (global/national/friends/seasonal)
-├── gamification/          # Daily challenges, streaks, achievements, badges
-├── assistant/             # Cheferino & Cheferina facade, AiChefPort, static fallback, safety filter
-└── shared/                # ProblemDetail advice, pagination, security context, clock, idempotency
-```
-
-Within each feature package:
-- `api/` — `@RestController` classes and immutable request/response `record` DTOs (package-private where possible)
-- `application/` — Use-case services, public cross-module facade interfaces, domain events
-- `domain/` — Entities, value objects, domain policies/calculators
-- `infrastructure/` — Spring Data JPA repositories, external adapters (e.g., optional LLM client in `assistant`)
+The package tree, internal layers, and ports are in [BACKEND_MODULES.md](./architecture/BACKEND_MODULES.md). Allowed dependencies are in [MODULE_DEPENDENCIES.md](./architecture/MODULE_DEPENDENCIES.md). The base package `com.whowantstobeachef` is preliminary until `CHEF-006`.
 
 ---
 
 ## 3. Mandatory Coding Standards (Confirmed)
 
-1. **Clear Module Boundaries:** Feature packages expose only `application` facades and immutable DTOs/events to sibling features. Never inject another feature's JPA repository directly.
+1. **Clear Module Boundaries:** Modules expose only facades, immutable DTOs, and events to sibling features. Never inject another feature's JPA repository directly.
 2. **Constructor Injection Only:** Declare dependencies as `private final` fields injected via a single constructor. Never use field `@Autowired` or setter injection.
 3. **Strict DTO Boundary:** Never accept or return JPA `@Entity` classes in `@RestController` signatures. Map explicitly to Java `record` DTOs tailored to each use case.
 4. **Centralized Exception Handling:** A single `@RestControllerAdvice` translates domain exceptions (`ResourceNotFoundException`, `DomainRuleViolationException`, `IdempotencyConflictException`, `QuotaExceededException`) and validation failures into RFC 9457 `ProblemDetail` payloads ([API.md](./API.md)).

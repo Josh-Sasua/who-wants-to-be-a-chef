@@ -1,6 +1,6 @@
 # Database Architecture & Standards
 
-**Implementation Status:** Conceptual data architecture and engineering standards defined in `CHEF-002`. Logical/physical table refinement is scheduled for `CHEF-005`, and executable Flyway SQL migrations start in `CHEF-006`+. **No SQL migrations exist yet.**
+**Implementation Status:** Engineering standards defined in `CHEF-002`; conceptual model from `CHEF-004` (in review). Logical/physical table refinement is scheduled for `CHEF-005`, and executable Flyway SQL migrations start in `CHEF-006`+. **No SQL migrations exist yet.**
 
 ---
 
@@ -33,8 +33,8 @@
 - `recipe_ingredients` stores `base_quantity NUMERIC(10,3)` relative to `recipes.base_servings`, rounding policy, and `is_scalable BOOLEAN` (so items like `"a pinch of salt"` do not scale absurdly).
 
 ### 3.3 Recipe & Quiz Question Versioning
-- Both `recipes` and `quiz_questions` carry `content_version INTEGER NOT NULL DEFAULT 1` and publication status (`DRAFT`, `PUBLISHED`, `DEPRECATED`).
-- Historical `quiz_attempts` and `match_rounds` record `(question_id, question_version)` so scoring audits remain valid even if a question's wording, options, or correct answer is revised later.
+- Both `recipes` and `quiz_questions` carry `content_version INTEGER NOT NULL DEFAULT 1` and publication status (`DRAFT`, `IN_REVIEW`, `APPROVED`, `PUBLISHED`, `ARCHIVED`; see [CONTENT_LIFECYCLE.md](./admin/CONTENT_LIFECYCLE.md)).
+- Lesson attempts and match rounds record `(question_id, question_version)` so scoring audits remain valid even if a question's wording, options, or correct answer is revised later.
 
 ### 3.4 Nutritional & Allergen Source Provenance
 - Nutritional values (`kcal`, `proteins_g`, `carbs_g`, `fats_g`, `fiber_g`, `sodium_mg` per serving/100g) and `recipe_allergens` (aligned with the 14 EU Regulation 1169/2011 major allergens) **must** record provenance metadata:
@@ -56,39 +56,18 @@
 
 ---
 
-## 5. Preliminary Conceptual ER Diagram
+## 5. Conceptual ER Diagrams
 
-```mermaid
-erDiagram
-    COUNTRIES ||--o{ REGIONS : "contains"
-    REGIONS ||--o{ RECIPES : "originates"
-    RECIPES ||--o{ RECIPE_TRANSLATIONS : "localized_in"
-    RECIPES ||--o{ RECIPE_STEPS : "ordered_by"
-    RECIPE_STEPS ||--o{ RECIPE_STEP_TRANSLATIONS : "localized_in"
-    RECIPES ||--o{ RECIPE_INGREDIENTS : "requires"
-    INGREDIENTS ||--o{ RECIPE_INGREDIENTS : "used_in"
-    MEASUREMENT_UNITS ||--o{ RECIPE_INGREDIENTS : "measured_in"
-    COOKING_TECHNIQUES ||--o{ RECIPE_TECHNIQUES : "applied_in"
-    RECIPES ||--o{ RECIPE_TECHNIQUES : "demonstrates"
-    RECIPES ||--o| RECIPE_NUTRITION : "has_provenance_tracked"
-    RECIPES ||--o{ RECIPE_ALLERGENS : "declares_provenance_tracked"
-    ALLERGENS ||--o{ RECIPE_ALLERGENS : "classified_as"
+The conceptual model is split by area in [ENTITY_RELATIONSHIPS.md](./domain/ENTITY_RELATIONSHIPS.md), with the uniqueness rules that the database must enforce. It replaces the single diagram from `CHEF-002`.
 
-    RECIPES ||--o{ QUIZ_QUESTIONS : "assessed_by"
-    RECIPE_STEPS |o--o{ QUIZ_QUESTIONS : "optionally_targets"
-    COOKING_TECHNIQUES |o--o{ QUIZ_QUESTIONS : "optionally_tests"
-    QUIZ_QUESTIONS ||--o{ QUIZ_QUESTION_TRANSLATIONS : "localized_in"
-    QUIZ_QUESTIONS ||--o{ QUIZ_OPTIONS : "offers"
+## 6. Input for CHEF-005
 
-    USERS ||--o{ USER_RECIPE_PROGRESS : "unlocks_and_masters"
-    RECIPES ||--o{ USER_RECIPE_PROGRESS : "tracked_for"
-    USERS ||--o{ USER_FAVORITES : "bookmarks"
-    RECIPES ||--o{ USER_FAVORITES : "bookmarked_by"
-    USERS ||--o{ QUIZ_ATTEMPTS : "submits"
-    QUIZ_QUESTIONS ||--o{ QUIZ_ATTEMPTS : "answered_in"
-    USERS ||--o{ MATCHES : "competes_in"
-    MATCHES ||--o{ MATCH_ROUNDS : "consists_of"
-    QUIZ_QUESTIONS ||--o{ MATCH_ROUNDS : "posed_in"
-    USERS ||--o{ USER_ACHIEVEMENTS : "earns"
-    ACHIEVEMENTS ||--o{ USER_ACHIEVEMENTS : "awarded_as"
-```
+1. Decide which references between modules become foreign keys. Recommendation: yes for identifiers of users and published versions, because all modules share one database.
+2. Choose how to store question configurations and prerequisite trees: validated `JSONB` with a schema version is a candidate, because they are always read as a whole.
+3. Keep ledgers (XP, coins, rating) append-only.
+4. Plan indexes for leaderboards, active turns, expired turns, recipe filters, and pantry search.
+5. Decide how to anonymize users in matches and audit entries.
+6. Do not create a mandatory foreign key from questions to recipes. Links are separate records, and recipe links point to a recipe version (`ADR-021`).
+7. Store the configuration versions used by each lesson session and match.
+8. Calculate mastery from the XP total and store only awards (`ADR-019`). Store editions as fixed lists of recipe identifiers (`ADR-020`).
+9. Table names in this document are examples until the design is approved.

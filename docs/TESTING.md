@@ -18,7 +18,7 @@ flowchart TB
 ### 1.1 Unit Tests (Highest Volume, Sub-Second Feedback)
 - **Backend (`JUnit 5` + `Mockito` + `AssertJ`):**
   - Ingredient portion scaling and rounding edge cases (unscalable units, fractional servings).
-  - Quiz answer evaluation across all 7 initial question types.
+  - Quiz answer evaluation across all ten question types.
   - Learning XP awards, recipe mastery state transitions, and streak boundary rules.
   - Competitive 1v1 rating calculations and turn expiration state transitions.
   - AI Assistant quota checks, static fallback routing when `AI_ASSISTANT_ENABLED=false`, and food-safety guardrail filters.
@@ -36,6 +36,12 @@ flowchart TB
 ### 1.3 Content & Localization Integrity Checks (`CHEF-012`, `CHEF-020`)
 - Automated validation ensuring UI translation files (`it.json`, `en.json`) have identical key sets and zero blank values.
 - Seed/content validation verifying every published recipe has complete `it` and `en` translations, valid category/region references, allergen/nutrition provenance metadata, and valid quiz answer definitions.
+
+---
+
+### 1.4 Rules That Need Numeric Tests
+
+The worked examples in the documentation are the first test cases: [XP](./game/LEVELS_AND_XP.md), [rating](./game/COMPETITIVE_RATING.md#3-worked-examples), [pantry](./product/PANTRY_MATCHING.md#4-worked-examples), [scaling](./product/INGREDIENTS_AND_MEASUREMENTS.md#2-scaling), and [shopping list](./product/SHOPPING_LIST.md#2-aggregation). Each requirement names its test type in [REQUIREMENTS_TRACEABILITY.md](./REQUIREMENTS_TRACEABILITY.md).
 
 ---
 

@@ -1,43 +1,35 @@
 # Project Status — Who Wants to Be a Chef?
 
 - **Last Updated:** 2026-12-31
-- **Current Phase:** Phase 0 — Project Foundation & Persistent Documentation
-- **Overall Implementation Progress:** Foundation, documentation, and Git setup complete (`CHEF-001` to `CHEF-003` `DONE`); **0% application runtime code implemented**.
+- **Current Stage:** Technical foundation
+- **Implementation:** documentation and Git setup only. **No application code exists.**
 
----
-
-## 1. Ticket Status Snapshot
+## 1. Tickets
 
 | Ticket | Summary | Status |
 |---|---|---|
-| `CHEF-001` | Development Environment Assessment (read-only audit) | `DONE` |
-| `CHEF-002` | Project Foundation, Architecture & Persistent Documentation | `DONE` |
-| `CHEF-003` | Git Repository Initialization (repo-local identity) | `DONE` |
-| `CHEF-004` | Architecture and Domain Modeling | `READY` |
-| `CHEF-005`–`CHEF-023` | DB, Backend/Frontend bootstrap, Features, Content, Android, Release | `BACKLOG` |
+| `CHEF-001` | Development Environment Assessment | `DONE` |
+| `CHEF-002` | Project Foundation and Documentation | `DONE` |
+| `CHEF-003` | Git Repository Initialization | `DONE` |
+| `CHEF-004` | Architecture and Domain Modeling | `IN_REVIEW` |
+| `CHEF-005` to `CHEF-052` | Everything else | `BACKLOG` |
 
-Full backlog and dependencies: [BACKLOG.md](./BACKLOG.md).
+Details and order: [BACKLOG.md](./BACKLOG.md). Stages: [ROADMAP.md](./ROADMAP.md).
 
----
+## 2. What Exists
 
-## 2. Implemented vs. Planned State
+- Monorepo folders, portable configuration, and Copilot instructions.
+- Public GitHub repository with `main` and `develop`; workflow in [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md#6-git-workflow).
+- Specifications for domain, game, product, administration, and architecture.
+- `CHEF-004` is on the branch `features/CHEF-004`. The product decisions are applied, and the work waits for the final external review and integration approval.
 
-### Implemented & Verified in Repository
-- Isolated monorepo folder hierarchy (`frontend/`, `backend/`, `database/`, `infra/`, `assets/`, `docs/`, `.github/`, `.vscode/`).
-- Portable root configuration files ([`README.md`](../README.md), [`.gitignore`](../.gitignore), [`.gitattributes`](../.gitattributes), [`.editorconfig`](../.editorconfig), [`.env.example`](../.env.example)) and VS Code extension recommendations ([`.vscode/extensions.json`](../.vscode/extensions.json)).
-- Persistent AI agent instruction system ([`.github/copilot-instructions.md`](../.github/copilot-instructions.md) and 5 path-scoped `.github/instructions/*.instructions.md` files).
-- Complete 23-document specification and governance suite in `docs/`.
-- Public GitHub repository with `main` and `develop` published; workflow defined in [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md#6-git-workflow).
+## 3. What Is Only Planned
 
-### Planned (Not Yet Implemented)
-- Detailed domain & physical schema specifications (`CHEF-004`, `CHEF-005`).
-- Spring Boot (4.2.x preliminary) / Java 21 backend (`CHEF-006`), Angular 22 / Ionic 9 frontend (`CHEF-007`), and Docker Compose PostgreSQL 18 on port `5433` (`CHEF-008`).
-- All product modules (`CHEF-009`–`CHEF-018`), original brand/mascot assets (`CHEF-019`), 400 Italian recipes & ~6,000 localized quiz questions (`CHEF-020`), Android packaging (`CHEF-021`), deployment (`CHEF-022`), and Google Play release (`CHEF-023`).
+All application features, the database, Docker Compose, CI, content, and artwork.
 
----
+## 4. Open Items
 
-## 3. Active Technical Constraints & Open Items
-
-- **Confirmed Environment Rules (`ADR-004`, `ADR-005`):** Do not modify global Node.js, global `JAVA_HOME`, or PowerShell Execution Policy; use project-scoped configuration, Maven Wrapper, Git Bash or `npm.cmd`, and PostgreSQL container host port `5433`; no Nx; Android Studio deferred until `CHEF-021`.
-- **Pre-Bootstrap Gates:** Project-scoped JDK 21 resolution and Spring Boot 4.2.x compatibility must be verified in `CHEF-006` before scaffolding; project-scoped Node 24 LTS (`>=24.15.0`) and Angular 22 / Ionic 9 / TypeScript (`>=6.0 <6.1`) peer compatibility must be verified before `CHEF-007`.
-- **Open Product Inputs:** Guest account inactivity retention window (`CHEF-004`/`CHEF-009`), friend-invite mechanism confirmation (`CHEF-004`/`CHEF-017`), and owner reference photos for **Cheferino** and **Cheferina** (`CHEF-019`).
+- **Decisions:** OD-01 to OD-26 are resolved. OD-27 to OD-32 are open and block no ticket before `CHEF-014` ([DECISIONS.md](./DECISIONS.md#open-product-decisions)).
+- **Version checks:** JDK 21 and Spring Boot 4.2.x in `CHEF-006`; Node 24 LTS (`>=24.15.0`), Angular 22, Ionic 9, and TypeScript (`>=6.0 <6.1`) in `CHEF-007`.
+- **Environment rules:** `ADR-004` and `ADR-005`. Android Studio is deferred until `CHEF-021`.
+- **From the owner:** reference photographs for the characters (`CHEF-019`).

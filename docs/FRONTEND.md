@@ -17,24 +17,9 @@
 
 ---
 
-## 2. Planned Directory Layout (`frontend/src/app/`)
+## 2. Planned Directory Layout
 
-```text
-frontend/src/app/
-├── core/                  # Auth state, HTTP interceptors, error handler, locale service, platform service
-├── shared/                # Stateless pipes, directives, shared TypeScript domain DTO types
-├── ui/                    # Reusable presentational components consuming design tokens
-└── features/              # Lazy-loaded feature slices
-    ├── auth/
-    ├── world-map/
-    ├── learning/
-    ├── quiz/
-    ├── recipes/
-    ├── multiplayer/
-    ├── leaderboards/
-    ├── profile/
-    └── chef-assistant/
-```
+The workspace, features, routes, guards, and state rules are in [FRONTEND_STRUCTURE.md](./architecture/FRONTEND_STRUCTURE.md).
 
 ---
 

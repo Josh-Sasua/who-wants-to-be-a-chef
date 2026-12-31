@@ -64,9 +64,10 @@ Internal stack traces, SQL states, and table/constraint names are **never** seri
 
 State-mutating gameplay and account-merge commands require an `Idempotency-Key: <UUID>` HTTP header (or embedded `clientSubmissionId` UUID):
 
-- `POST /api/v1/quiz-sessions/{sessionId}/submissions` (prevents double XP on flaky mobile networks)
-- `POST /api/v1/matches/{matchId}/turns` (prevents duplicate multiplayer turn submissions)
-- `POST /api/v1/auth/migrate-guest` (ensures guest progress merges safely once)
+- `POST /api/v1/lesson-sessions/{sessionId}/answers` (prevents double XP on flaky mobile networks)
+- `POST /api/v1/matches/{matchId}/answers` and `/category` (prevents duplicate match submissions)
+- `POST /api/v1/shop/purchases` (prevents double spending)
+- `POST /api/v1/auth/register` (upgrades a guest account safely once)
 
 Replaying the same key with the same payload returns the original `200 OK` result without re-applying side effects; reusing the same key with a different payload returns `409 Conflict`.
 
@@ -74,15 +75,24 @@ Replaying the same key with the same payload returns the original `200 OK` resul
 
 ## 5. Preliminary Resource Map (Planned)
 
-| Domain Module | Preliminary Base Endpoints | Auth Level | Ticket |
+Paths are proposals. Each implementation ticket defines the final OpenAPI contract. Question payloads are in [QUESTION_TYPES.md](./game/QUESTION_TYPES.md).
+
+| Area | Endpoints under `/api/v1` | Access | Ticket |
 |---|---|---|---|
-| System Health | `GET /api/v1/health` | Public | `CHEF-006` |
-| Authentication | `POST /api/v1/auth/guest`, `/register`, `/login`, `/refresh`, `/logout`, `/password-recovery`, `/migrate-guest` | Public / Guest / User | `CHEF-009` |
-| User Profile | `GET/PATCH /api/v1/me`, `GET /api/v1/users/{username}/summary` | Guest / User | `CHEF-010` |
-| Geography & Recipes | `GET /api/v1/countries`, `/countries/{code}/regions`, `/recipes`, `/recipes/{slug}`, `POST/DELETE /api/v1/me/favorites/{recipeId}` | Guest / User (unlock-aware) | `CHEF-011` |
-| Learning Paths | `GET /api/v1/learning/map`, `/learning/regions/{regionSlug}` | Guest / User | `CHEF-014` |
-| Quiz Engine | `POST /api/v1/quiz-sessions`, `POST /api/v1/quiz-sessions/{id}/submissions` | Guest / User | `CHEF-013` |
-| Gamification | `GET /api/v1/me/daily-challenges`, `/me/streaks`, `/me/achievements` | Guest / User | `CHEF-015` |
-| Leaderboards | `GET /api/v1/leaderboards/{scope}` (`global`, `national`, `friends`, `seasonal`) | Guest (read) / User | `CHEF-016` |
-| Multiplayer | `POST /api/v1/matches`, `GET /api/v1/matches`, `POST /api/v1/matches/{id}/turns` | Registered User (Proposed) | `CHEF-017` |
-| AI Chef Assistant | `GET /api/v1/assistant/capabilities`, `POST /api/v1/assistant/ask` | Guest (static) / User (quota) | `CHEF-018` |
+| Health | `GET /health` | Public | `CHEF-006` |
+| Authentication | `POST /auth/guest`, `/register`, `/login`, `/refresh`, `/logout`, `/password-recovery` | Public, guest | `CHEF-009` |
+| Profile | `GET, PATCH /me`; `GET /users/{username}`; `POST /me/export`; `DELETE /me` | Self; public card | `CHEF-010`, `CHEF-041` |
+| Recipes | `GET /countries`, `/countries/{code}/regions`, `/recipes`, `/recipes/{slug}`, `/recipes/{slug}/unlock-requirements` | Guest, user; lock rules | `CHEF-011`, `CHEF-014` |
+| Learning | `GET /learning/map`, `/learning/regions/{slug}`, `/me/skills`, `/me/recommendations` | Guest, user | `CHEF-014`, `CHEF-047` |
+| Lessons | `POST /lesson-sessions`; `GET /lesson-sessions/{id}`; `POST /lesson-sessions/{id}/answers`, `/helps` | Owner | `CHEF-013`, `CHEF-014` |
+| Gamification | `GET /me/streak`, `/me/missions`, `/me/achievements` | Self | `CHEF-015` |
+| Economy | `GET /me/wallet`, `/shop/items`, `/me/inventory`; `POST /shop/purchases`; `PUT /me/loadout` | Self | `CHEF-029`, `CHEF-030` |
+| Matches | `POST /matchmaking`, `/challenges`; `GET /matches`, `/matches/{id}`; `POST /matches/{id}/category`, `/questions/next`, `/answers`, `/resign` | Participants; training for guests | `CHEF-017` |
+| Leaderboards | `GET /leaderboards/{metric}?scope=&period=` | Everyone; own position included | `CHEF-016` |
+| Social | `GET /friends`; `POST /friend-requests`, `/friend-invitations`, `/blocks`, `/reports` | Registered | `CHEF-034`, `CHEF-049` |
+| Kitchen | `/me/favorites`, `/me/collections`, `/me/notes`, `/me/cooking-sessions`, `/me/shopping-list`, `/me/pantry`; `POST /pantry/matches` | Self | `CHEF-031` to `CHEF-033`, `CHEF-048` |
+| Assistant | `GET /assistant/capabilities`; `POST /assistant/questions` | Everyone (static), registered (AI) | `CHEF-018` |
+| Notifications | `GET /me/notifications`; `PUT /me/notification-preferences` | Self | `CHEF-036` |
+| Backoffice | `/admin/**` | Staff permissions | `CHEF-024` to `CHEF-027` |
+
+Sending "next question" is a `POST` because it starts the server timer.

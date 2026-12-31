@@ -1,8 +1,8 @@
 # System Architecture
 
-**Implementation Status:** Architectural blueprint established in `CHEF-002` (**preliminary targets**; detailed domain modeling scheduled for `CHEF-004`). Zero runtime services implemented yet.
+**Implementation Status:** Blueprint from `CHEF-002`, extended with the domain model of `CHEF-004` (in review). No runtime services are implemented yet.
 
-Related decisions: [DECISIONS.md](./DECISIONS.md) (`ADR-001` through `ADR-008`).
+Related decisions: [DECISIONS.md](./DECISIONS.md) (`ADR-001` through `ADR-021`).
 
 ---
 
@@ -22,10 +22,13 @@ Related decisions: [DECISIONS.md](./DECISIONS.md) (`ADR-001` through `ADR-008`).
 flowchart TB
     PlayerAndroid["Player (Android App via Capacitor)"]
     PlayerWeb["Player (Web Browser)"]
+    Staff["Staff (Desktop Browser)"]
 
     subgraph Monorepo["Who Wants to Be a Chef? Platform"]
         FE["Frontend SPA / Mobile Shell<br/>(Angular 22 + Ionic 9 + Capacitor 9)"]
         BE["Backend Modular Monolith<br/>(Java 21 + Spring Boot REST API)"]
+        BO["Backoffice<br/>(Angular, separate application)"]
+        MS["Media storage<br/>(provider-independent)"]
         DB[("PostgreSQL 18<br/>Relational Store + Flyway")]
     end
 
@@ -33,6 +36,9 @@ flowchart TB
 
     PlayerAndroid --> FE
     PlayerWeb --> FE
+    Staff --> BO
+    BO -->|"HTTPS JSON (/api/v1/admin)"| BE
+    BE --> MS
     FE -->|"HTTPS JSON (/api/v1)"| BE
     BE -->|"JDBC / JPA"| DB
     BE -.->|"Optional HTTPS (Server-only, quota-guarded)"| AIProvider
@@ -40,85 +46,43 @@ flowchart TB
 
 ---
 
-## 3. Backend Modular Monolith Boundaries
+## 3. Backend
 
-Detailed coding rules live in [BACKEND.md](./BACKEND.md). Each feature module owns its REST controllers, DTOs, application services, domain models, and repositories:
+One deployable application with 23 logical modules in a fixed dependency order. They are built step by step, not scaffolded in advance. Main groups:
 
 ```mermaid
-flowchart LR
-    subgraph API["REST Presentation Layer (/api/v1)"]
-        Controllers["Feature Controllers + RFC 9457 Advice"]
-    end
-
-    subgraph DomainModules["Application & Domain Modules"]
-        Auth["auth<br/>(Guest, JWT, Migration)"]
-        Profile["profile<br/>(User, Preferences, Stats)"]
-        Recipe["recipe<br/>(Countries, Regions, Recipes, Scaling)"]
-        Learning["learning<br/>(Paths, Unlocks, Mastery)"]
-        Quiz["quiz<br/>(Question Engine, Evaluation)"]
-        Multi["multiplayer<br/>(Async 1v1, Matchmaking, Turns)"]
-        Leader["leaderboard<br/>(XP & Rating Rankings)"]
-        Gamif["gamification<br/>(Streaks, Daily, Achievements)"]
-        Assist["assistant<br/>(Cheferino/Cheferina + Static Fallback)"]
-        Shared["shared<br/>(Validation, Pagination, Events, Security)"]
-    end
-
-    Controllers --> DomainModules
-    Multi --> Quiz
-    Learning --> Quiz
-    Learning --> Recipe
-    Assist --> Recipe
-    Gamif -.->|"Domain Events"| Profile
-    Leader -.->|"Read Projections"| Profile
+flowchart BT
+    K["Foundation: audit, configuration, identity, entitlement, media, economy, profile, notification"]
+    C["Knowledge: catalog, quiz"] --> K
+    L["Learning: progression, learning"] --> C
+    M["Competition: rating, social, multiplayer, leaderboard"] --> L
+    G["Motivation: gamification"] --> M
+    H["Kitchen and help: kitchen, assistant"] --> L
+    H --> M
+    G --> H
+    A["Administration: content, moderation, admin"] --> H
+    A --> M
+    A --> G
 ```
 
-### Cross-Module Interaction Rules
-- Modules communicate synchronously via **public `*Facade` / `*Service` interfaces** or in-process **Spring Application Events** (e.g., `QuizCompletedEvent`, `MatchFinishedEvent`).
-- Direct JPA `@ManyToOne` navigation across unrelated bounded contexts (for example, `multiplayer` mutating `recipe` entities) is prohibited; reference cross-module aggregates by typed ID (`UUID`).
+- Responsibilities: [MODULE_BOUNDARIES.md](./domain/MODULE_BOUNDARIES.md)
+- Dependencies: [MODULE_DEPENDENCIES.md](./architecture/MODULE_DEPENDENCIES.md)
+- Packages: [BACKEND_MODULES.md](./architecture/BACKEND_MODULES.md)
+- Domain: [DOMAIN_MODEL.md](./domain/DOMAIN_MODEL.md)
 
 ---
 
-## 4. Frontend Feature Architecture
+## 4. Frontend
 
-Detailed standards live in [FRONTEND.md](./FRONTEND.md).
-
-- `core/` — Singleton guards, auth/error/locale HTTP interceptors, API client configuration, environment tokens, Capacitor platform bridge.
-- `shared/` / `ui/` — Design-system tokens, stateless presentational components, pipes, accessibility directives.
-- `features/` — Lazy-loaded domain slices:
-  - `onboarding-auth/` (guest entry, login, registration, account upgrade)
-  - `world-map/` (interactive world/Italy regional progression map)
-  - `learning-path/` (regional lessons, mastery progress)
-  - `quiz-session/` (interactive 7-type question player & educational feedback)
-  - `recipe-book/` (browse, search/filter, portion-adjustable step-by-step guided cooking view)
-  - `multiplayer/` (1v1 lobby, turn play, match history)
-  - `leaderboards/` (global, national, friends, seasonal tabs)
-  - `profile-achievements/` (stats, streaks, badges, settings, language switch)
-  - `chef-assistant/` (Cheferino & Cheferina contextual drawer with static/AI badge distinction)
+One Angular workspace with the player application (`chef-app`, for Android and Web), the Backoffice (`chef-backoffice`), and a `shared` library. Structure, routes, guards, and state are in [FRONTEND_STRUCTURE.md](./architecture/FRONTEND_STRUCTURE.md).
 
 ---
 
-## 5. Key Runtime Data Flows
+## 5. Main Flows
 
-### 5.1 Authoritative Quiz Submission & Progression Flow
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant FE as Frontend (Angular/Ionic)
-    participant Quiz as Quiz Module (Backend)
-    participant Learn as Learning & Gamification
-    participant DB as PostgreSQL
-
-    User->>FE: Submit answer + clientAttemptKey (UUID)
-    FE->>Quiz: POST /api/v1/quizzes/sessions/{id}/answers (Idempotency-Key)
-    Quiz->>DB: Check idempotency record & load question version
-    DB-->>Quiz: Question + authoritative answer + explanation
-    Quiz->>Quiz: Evaluate correctness & compute XP delta
-    Quiz->>Learn: Publish QuizEvaluatedEvent
-    Learn->>DB: Persist attempt, XP, mastery, recipe unlock, streak
-    Quiz-->>FE: 200 OK (correct, explanation, xpEarned, unlockedRecipes)
-    FE-->>User: Render feedback + educational explanation
-```
+- XP, coins, rating, and unlocks are saved in one transaction. Missions, achievements, and notifications follow through an outbox: [DATA_FLOWS.md](./architecture/DATA_FLOWS.md).
+- Published content is immutable: [VERSIONING_STRATEGY.md](./architecture/VERSIONING_STRATEGY.md).
+- Game values are versioned configuration: [GAME_CONFIGURATION.md](./admin/GAME_CONFIGURATION.md).
 
 ---
 

@@ -1,7 +1,7 @@
 # Who Wants to Be a Chef?
 
 - **Project Identifier:** `who-wants-to-be-a-chef`
-- **Current Phase:** Phase 0 — Foundation & Persistent Documentation (`CHEF-001` to `CHEF-003` done, `CHEF-004` ready; no application code implemented yet)
+- **Current Phase:** Phase 0 — Foundation & Persistent Documentation (`CHEF-001` to `CHEF-003` done, `CHEF-004` in review; no application code implemented yet)
 
 **Who Wants to Be a Chef?** is a mobile-first gamified cooking education application and interactive recipe book targeting **Android** (primary), **Web** (secondary), and **iOS** (future). Users learn culinary fundamentals through interactive quizzes, guided step-by-step recipes, structured regional progression, and asynchronous 1v1 competition.
 
@@ -10,7 +10,7 @@
 ## Project Vision at a Glance
 
 - **Dual Core Experience:** Gamified culinary learning path + complete, searchable, portion-adjustable recipe book.
-- **Initial Content Target (Planned):** Italian cuisine across all **20 Italian regions**, **20 representative recipes per region** (**400 recipes**), and ~**15 localized quiz questions per recipe** (~**6,000 questions**), available in **Italian** and **English**.
+- **Initial Content Target (Planned):** Italian cuisine across all **20 Italian regions**, **20 representative recipes per region** (**400 recipes**), and **15 to 25 quiz questions per recipe** (about **6,000 to 10,000**), available in **Italian** and **English**.
 - **Optional AI Chefs (Planned):** Original cartoon characters **Cheferino** and **Cheferina**, backed by a provider-independent, backend-only AI adapter with curated static fallback when AI is disabled and food-safety/allergen guardrails.
 - **Cost Discipline:** Zero recurring infrastructure cost is an initial target wherever realistically possible, not a permanent guarantee; no payment gateway in the initial MVP.
 
@@ -57,7 +57,7 @@ who-wants-to-be-a-chef/
 - [Project Status](./docs/PROJECT_STATUS.md) — Concise, factual snapshot of implemented vs. planned work.
 - [Session Handoff](./docs/SESSION_HANDOFF.md) — Current ticket, verified state, blockers, and next action.
 - [Architecture Decision Records](./docs/DECISIONS.md) — Numbered technical and environment decisions (`ADR-001`+).
-- [Roadmap](./docs/ROADMAP.md) & [Backlog](./docs/BACKLOG.md) — Phased delivery plan and tickets `CHEF-001` through `CHEF-023`.
+- [Roadmap](./docs/ROADMAP.md) & [Backlog](./docs/BACKLOG.md) — Phased delivery plan and tickets `CHEF-001` through `CHEF-052`.
 - [Changelog](./docs/CHANGELOG.md) — Chronological record of meaningful repository changes.
 
 ### Product & Domain Specifications
@@ -67,6 +67,14 @@ who-wants-to-be-a-chef/
 - [Content Guidelines](./docs/CONTENT_GUIDELINES.md) — Culinary accuracy, 20x20 Italian regional canon, and quiz authoring rules.
 - [Design System](./docs/DESIGN_SYSTEM.md) — Original visual identity principles, tokens, layout, and accessibility.
 - [Internationalization](./docs/INTERNATIONALIZATION.md) — UI and domain localization strategy (`it`, `en`, extensible).
+
+### Detailed Specifications
+- [Requirements Traceability](./docs/REQUIREMENTS_TRACEABILITY.md) — Every requirement with status, ticket, and acceptance criteria.
+- **Domain:** [Model](./docs/domain/DOMAIN_MODEL.md), [Module Boundaries](./docs/domain/MODULE_BOUNDARIES.md), [Relationships](./docs/domain/ENTITY_RELATIONSHIPS.md), [Business Rules](./docs/domain/BUSINESS_RULES.md), [Events](./docs/domain/DOMAIN_EVENTS.md), [Glossary](./docs/domain/DOMAIN_GLOSSARY.md).
+- **Game:** see the index in [Game Mechanics](./docs/GAME_MECHANICS.md).
+- **Product:** see the areas in [Business Requirements](./docs/BUSINESS_REQUIREMENTS.md).
+- **Administration:** [Backoffice](./docs/admin/BACKOFFICE.md), [Permissions](./docs/admin/ROLE_PERMISSION_MATRIX.md), [Content Lifecycle](./docs/admin/CONTENT_LIFECYCLE.md), [Bulk Import](./docs/admin/BULK_IMPORT.md), [Configuration](./docs/admin/GAME_CONFIGURATION.md).
+- **Architecture:** [Backend Modules](./docs/architecture/BACKEND_MODULES.md), [Frontend Structure](./docs/architecture/FRONTEND_STRUCTURE.md), [Dependencies](./docs/architecture/MODULE_DEPENDENCIES.md), [Data Flows](./docs/architecture/DATA_FLOWS.md), [Versioning](./docs/architecture/VERSIONING_STRATEGY.md).
 
 ### Engineering & Operations Specifications
 - [Architecture](./docs/ARCHITECTURE.md) — System context, modular monolith boundaries, and data flows.

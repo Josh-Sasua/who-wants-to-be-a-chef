@@ -1,57 +1,73 @@
 # Development Roadmap
 
-**Current Position:** Phase 0 — Foundation complete (`CHEF-001`, `CHEF-002`, and `CHEF-003` `DONE`); `CHEF-004` is `READY`.
+**Current position:** Foundation. `CHEF-001` to `CHEF-003` are `DONE`, `CHEF-004` is `IN_REVIEW`. Tickets, dependencies, and order are in [BACKLOG.md](./BACKLOG.md).
 
-Detailed ticket dependencies, priorities, and acceptance criteria live in [BACKLOG.md](./BACKLOG.md).
-
----
-
-## Phased Delivery Overview
+The complete approved scope stays in the plan. Stages decide **when** something is delivered, not whether.
 
 ```mermaid
 flowchart LR
-    P0["Phase 0: Foundation<br/>(CHEF-001..003)"]
-    P1["Phase 1: Design & Bootstrap<br/>(CHEF-004..008)"]
-    P2["Phase 2: Identity, Recipes & i18n<br/>(CHEF-009..012)"]
-    P3["Phase 3: Learning & Gamification<br/>(CHEF-013..015)"]
-    P4["Phase 4: Social, Competitive & AI<br/>(CHEF-016..018)"]
-    P5["Phase 5: Brand, Content & Release<br/>(CHEF-019..023)"]
-
-    P0 --> P1 --> P2 --> P3 --> P4 --> P5
+    F["1. Foundation"] --> V["2. Vertical slice"] --> A["3. Internal alpha"] --> B["4. Public beta"] --> P["5. Production"] --> X["6. Post-MVP"]
 ```
 
----
+## 1. Technical Foundation
 
-## Phase Breakdown
+**Goal:** domain, database design, project scaffolding, local infrastructure, languages, base design, and default configuration.
 
-### Phase 0 — Assessment, Foundation & Version Control (`CHEF-001`–`CHEF-003`)
-- **Goal:** Establish a clean, portable, isolated workspace with persistent AI/developer documentation and local-identity Git initialization.
-- **Tickets:** `CHEF-001` (`DONE`), `CHEF-002` (`DONE`), `CHEF-003` (`DONE`).
+**Exit criteria:** both projects build and pass their tests in CI, the module check is active, and the base components work in both languages.
 
-### Phase 1 — Domain Architecture, Database Design & Stack Bootstrap (`CHEF-004`–`CHEF-008`)
-- **Goal:** Finalize domain aggregates and physical PostgreSQL schema, stand up Docker Compose PostgreSQL 18 on host port `5433`, and bootstrap the Spring Boot (4.2.x preliminary; Java 21 + Maven Wrapper) and Angular 22 + Ionic 9 projects with project-scoped toolchains.
-- **Tickets:** `CHEF-004` (`READY`), `CHEF-005`, `CHEF-006`, `CHEF-007`, `CHEF-008`.
+## 2. First Working Vertical Slice
 
-### Phase 2 — Core Platform: Auth, Profiles, Recipe Book & i18n (`CHEF-009`–`CHEF-012`)
-- **Goal:** Deliver guest + registered user flows (including seamless guest progress migration), user profiles, full bilingual (`it`/`en`) localization infrastructure, and the searchable, portion-adjustable interactive Recipe Book.
-- **Tickets:** `CHEF-009`, `CHEF-010`, `CHEF-011`, `CHEF-012`.
+**Goal:** prove the core idea from end to end with little content.
 
-### Phase 3 — Educational Core: Quiz Engine, Learning Paths & Gamification (`CHEF-013`–`CHEF-015`)
-- **Goal:** Implement the 7-format server-authoritative quiz engine, regional/difficulty learning progression with permanent recipe unlocking, daily challenges, streaks, achievements, and the interactive map.
-- **Tickets:** `CHEF-013`, `CHEF-014`, `CHEF-015`.
+| Included | Not included |
+|---|---|
+| Guest access | Registration |
+| About 5 reviewed sample recipes from one region, one of them the starter | Backoffice: sample content is loaded from reviewed files |
+| One complete lesson with 4 question types: `MULTIPLE_CHOICE`, `TRUE_FALSE`, `STEP_ORDERING`, `TEMPERATURE_SELECTION` | The other six types |
+| Backend validation, explanations, recovery | Coins, missions, streaks |
+| XP, level, recipe unlocking | Multiplayer |
+| Recipe book, locked and unlocked | Guided cooking |
+| Italian and English | Generative AI |
 
-### Phase 4 — Competition & Optional AI Chef Assistant (`CHEF-016`–`CHEF-018`)
-- **Goal:** Add XP and Competitive Rating leaderboards, asynchronous turn-based 1v1 matches (friends & random matchmaking), and the provider-independent **Cheferino & Cheferina** assistant with static fallback and food-safety guardrails.
-- **Tickets:** `CHEF-016`, `CHEF-017`, `CHEF-018`.
+**Exit criteria:** `CHEF-045` passes. The team tests it with a few people before continuing.
 
-### Phase 5 — Visual Identity, 400 Italian Recipes, Android & Launch (`CHEF-019`–`CHEF-023`)
-- **Goal:** Integrate original brand assets and mascot illustrations, author and validate the full 20-region × 20-recipe Italian catalog (~6,000 bilingual quiz questions), package the Capacitor 9 Android app, deploy zero/low-cost production infrastructure, and prepare Google Play publication.
-- **Tickets:** `CHEF-019`, `CHEF-020`, `CHEF-021`, `CHEF-022`, `CHEF-023`.
+## 3. Internal Alpha
 
----
+**Goal:** a complete learning product for a small invited group, on Android and Web.
 
-## Post-MVP Horizons (Unscheduled)
-- **Offline Recipe Access:** Recipe availability without backend connectivity.
-- **Community Module:** User-submitted recipes, moderation workflows, ratings, comments, reporting.
-- **World Culinary Expansion:** Additional countries, cuisines, and languages beyond `it`/`en`.
-- **iOS App Store Release & Optional Premium Subscription.**
+**Adds:** registration, profiles, all question types, Backoffice, content workflow, media, coins, streaks, missions, achievements, personal recipe book, guided cooking, recommendations.
+
+**Content:** 20 to 40 recipes from two regions.
+
+**Exit criteria:** content can be published without developers, and XP and coin data have been compared with the simulations, as decided in OD-16 and OD-17.
+
+## 4. Public Beta
+
+**Goal:** competition, social features, and readiness for unknown users.
+
+**Adds:** matches, rating, leaderboards, friends, notifications, moderation, shop, global mastery, catalog editions, shopping list, pantry, static assistant, brand assets, bulk import, account deletion.
+
+**Content:** at least 100 recipes. Level gates are adjusted to the published catalog.
+
+**Exit criteria:** no open critical or high security findings, account deletion works, accessibility and performance reviews are complete, and moderation can handle reports.
+
+## 5. Initial Production Release
+
+**Goal:** Google Play and public Web.
+
+**Adds:** the remaining content up to 400 recipes, store publication, backups with a tested restore, and optionally generative AI if the owner approves a budget above 0 EUR. The Italian edition with 400 recipes is finalized here, which activates the two country achievements.
+
+The release can happen with fewer recipes only if the product owner decides so.
+
+## 6. Post-MVP
+
+Premium foundations, offline recipe book, community, iOS, social login, voice, more countries and languages.
+
+## Main Risks
+
+| Risk | Response |
+|---|---|
+| 400 recipes and up to 10,000 questions are mainly editorial work | Start the workflow in the alpha, measure the time per recipe, then plan |
+| Very wide scope for a small team | Exit criteria for each stage; no work on later stages before they are met |
+| Free hosting may be too small for the beta | Measure in the alpha; agree on a budget before opening |
+| Balancing based only on simulations | Configurable values and a review after each stage |

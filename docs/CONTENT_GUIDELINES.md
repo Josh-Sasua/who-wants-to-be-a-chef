@@ -1,6 +1,6 @@
 # Culinary Content & Quiz Authoring Guidelines
 
-**Implementation Status:** Editorial, structural, and safety standards defined in `CHEF-002`. Actual authoring and seeding of the 400 Italian recipes and ~6,000 quiz questions are scheduled for `CHEF-020` (**do not generate bulk recipe/quiz datasets prematurely**).
+**Implementation Status:** Editorial, structural, and safety standards defined in `CHEF-002`. Actual authoring and seeding of the 400 Italian recipes and 6,000 to 10,000 quiz questions are scheduled for `CHEF-020` (**do not generate bulk recipe/quiz datasets prematurely**).
 
 ---
 
@@ -12,7 +12,7 @@
 - **Volume:** **20 representative traditional/iconic recipes per region** = **400 recipes**.
 - **Categories (9 Mandatory):**
   `APPETIZERS`, `FIRST_COURSES`, `MAIN_COURSES`, `SIDE_DISHES`, `DESSERTS`, `BREAD_AND_BAKERY`, `PIZZA_AND_FOCACCIA`, `STREET_FOOD`, `SINGLE_COURSE_MEALS`.
-- **Quiz Coverage:** ~**15 pedagogical questions per recipe** = ~**6,000 questions**, every single recipe and question authored in both **Italian (`it`)** and **English (`en`)**.
+- **Quiz Coverage:** **15 to 25 questions per recipe**, about **6,000 to 10,000** in total. Translations do not count as separate questions. Every single recipe and question authored in both **Italian (`it`)** and **English (`en`)**.
 
 ---
 

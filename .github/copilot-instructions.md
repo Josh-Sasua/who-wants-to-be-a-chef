@@ -11,14 +11,14 @@ Every AI coding session **must** execute this workflow in order:
 1. **Read** [docs/PROJECT_OVERVIEW.md](../docs/PROJECT_OVERVIEW.md) to align with product vision, platforms, and scope boundaries.
 2. **Read** [docs/PROJECT_STATUS.md](../docs/PROJECT_STATUS.md) to verify what is actually implemented versus planned.
 3. **Read** [docs/SESSION_HANDOFF.md](../docs/SESSION_HANDOFF.md) to capture current phase, latest verified state, blockers, and next action.
-4. **Read** relevant architecture and domain specs, starting from [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) and topic-specific docs in `docs/`.
+4. **Read** relevant architecture and domain specs, starting from [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) and topic-specific docs in `docs/`: `domain/`, `game/`, `product/`, `admin/`, and `architecture/`. Find the requirements of a ticket in [docs/REQUIREMENTS_TRACEABILITY.md](../docs/REQUIREMENTS_TRACEABILITY.md).
 5. **Read** applicable path-specific instructions in `.github/instructions/`:
    - [frontend.instructions.md](./instructions/frontend.instructions.md)
    - [backend.instructions.md](./instructions/backend.instructions.md)
    - [database.instructions.md](./instructions/database.instructions.md)
    - [testing.instructions.md](./instructions/testing.instructions.md)
    - [documentation.instructions.md](./instructions/documentation.instructions.md)
-6. **Review** existing architectural and environment decisions in [docs/DECISIONS.md](../docs/DECISIONS.md).
+6. **Review** existing architectural and environment decisions in [docs/DECISIONS.md](../docs/DECISIONS.md). Never treat a `PROPOSED` ADR or an open decision (`OD-xx`) as approved.
 7. **Identify** the active ticket in [docs/BACKLOG.md](../docs/BACKLOG.md) and confirm its scope and acceptance criteria before acting.
 8. **Analyze** existing implementation and configuration files before proposing or applying changes.
 9. **Avoid** unrelated modifications, speculative refactoring, or unrequested dependencies.

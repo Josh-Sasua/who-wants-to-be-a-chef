@@ -17,7 +17,7 @@
 
 | Layer | Examples | Storage & Mechanism |
 |---|---|---|
-| **UI Chrome & System Messages** | Navigation tabs, buttons, form labels, validation messages, error codes, accessibility `aria-label`s | JSON/structured translation catalogs in `frontend/src/assets/i18n/{locale}.json` loaded dynamically so users can switch languages at runtime on Android & Web without reinstalling |
+| **UI Chrome & System Messages** | Navigation tabs, buttons, form labels, validation messages, error codes, accessibility `aria-label`s | JSON/structured translation catalogs in `assets/i18n/{locale}.json` of each application ([FRONTEND_STRUCTURE.md](./architecture/FRONTEND_STRUCTURE.md#1-workspace)) loaded dynamically so users can switch languages at runtime on Android & Web without reinstalling |
 | **Dynamic Culinary & Game Content** | Country/region names, recipe titles, steps, ingredients, techniques, common mistakes, quiz questions, options, explanations, achievements | Normalized `*_translations` tables in PostgreSQL keyed by `(entity_id, locale_code)` ([DATABASE.md](./DATABASE.md)) |
 
 ---

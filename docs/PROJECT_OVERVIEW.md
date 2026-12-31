@@ -1,7 +1,8 @@
 # Project Overview — Who Wants to Be a Chef?
 
 - **Project Identifier:** `who-wants-to-be-a-chef`
-- **Implementation State:** Documentation & repository foundation only (`CHEF-002`). Zero application code implemented yet. See [PROJECT_STATUS.md](./PROJECT_STATUS.md).
+- **Name:** provisional until a trademark review (OD-23).
+- **Implementation State:** Documentation and repository foundation only. Zero application code implemented yet. See [PROJECT_STATUS.md](./PROJECT_STATUS.md).
 
 ---
 
@@ -22,7 +23,7 @@
 |---|---|---|---|
 | **Platforms** | **Android** (primary, via Capacitor) | **Web** (responsive SPA/PWA-ready) | **iOS** (via Capacitor) |
 | **Languages** | **Italian (`it`)**, **English (`en`)** | — | Additional locales via translation tables/bundles |
-| **Culinary Scope** | **Italy** — 20 regions × 20 recipes = **400 recipes** (~6,000 localized quiz questions) | — | Additional countries and world cuisines |
+| **Culinary Scope** | **Italy** — 20 regions × 20 recipes = **400 recipes** (15 to 25 questions per recipe, in both languages) | — | Additional countries and world cuisines |
 
 ---
 
@@ -41,7 +42,10 @@
 - Guest access with seamless progress migration to registered accounts.
 - User profiles, XP, levels, achievements, streaks, and separate competitive ratings.
 - Complete structured recipe book (9 categories, scalable servings, techniques, allergens, nutrition).
-- Multi-type quiz engine (~15 questions/recipe, localized `it`/`en`) with server-authoritative scoring.
+- Quiz engine with ten question types (15 to 25 questions per recipe, localized `it`/`en`) and server-authoritative scoring.
+- Chef Coins and cosmetics without gameplay advantages, missions, and streaks.
+- Friends, guided cooking, shopping list, and pantry matching.
+- Desktop Backoffice for content, moderation, and configuration.
 - Regional/difficulty learning progression on an interactive map (starting with Italy's 20 regions).
 - Asynchronous turn-based 1v1 multiplayer and multi-scope leaderboards.
 - Provider-independent, backend-only optional AI Chef assistant (**Cheferino** & **Cheferina**) with static fallback.
@@ -61,5 +65,7 @@
 - System design: [ARCHITECTURE.md](./ARCHITECTURE.md)
 - Data model: [DATABASE.md](./DATABASE.md)
 - REST contracts: [API.md](./API.md)
+- Requirements by identifier: [REQUIREMENTS_TRACEABILITY.md](./REQUIREMENTS_TRACEABILITY.md)
+- Domain: [DOMAIN_MODEL.md](./domain/DOMAIN_MODEL.md), [DOMAIN_GLOSSARY.md](./domain/DOMAIN_GLOSSARY.md), [BUSINESS_RULES.md](./domain/BUSINESS_RULES.md)
 - Game loops & scoring: [GAME_MECHANICS.md](./GAME_MECHANICS.md)
 - Execution plan & status: [ROADMAP.md](./ROADMAP.md), [BACKLOG.md](./BACKLOG.md), [PROJECT_STATUS.md](./PROJECT_STATUS.md), [SESSION_HANDOFF.md](./SESSION_HANDOFF.md)

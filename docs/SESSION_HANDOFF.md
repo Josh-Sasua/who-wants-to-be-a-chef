@@ -2,53 +2,44 @@
 
 **Last Updated:** 2026-12-31
 
----
+## 1. Current State
 
-## 1. Current State Summary
-
-- **Current Development Phase:** Phase 0 — Project Foundation & Version Control
-- **Current Ticket:** None in progress; next is `CHEF-004` — Architecture and Domain Modeling (`READY`)
-- **Last Completed Ticket:** `CHEF-003` — Git Repository Initialization (`DONE`)
-
----
+- **Stage:** Technical foundation
+- **Current ticket:** `CHEF-004` — Architecture and Domain Modeling (`IN_REVIEW`)
+- **Last completed ticket:** `CHEF-003` — Git Repository Initialization (`DONE`)
+- **Branch:** `features/CHEF-004`, created from `develop`
 
 ## 2. Latest Verified State
 
-- Workspace verified as an independent, previously empty directory (`who-wants-to-be-a-chef`), outside any parent Git repository.
-- Monorepo directory skeleton, `.gitkeep` markers for empty directories, portable root configuration files (`.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`, `README.md`), `.vscode/extensions.json`, `.github/copilot-instructions.md`, 5 path-specific `.github/instructions/*.instructions.md` files, and all 23 documentation files under `docs/` have been generated and validated.
-- Confirmed environment constraints preserved: zero dependencies installed, no external directories touched, and no global Node.js, `JAVA_HOME`, PowerShell Execution Policy, Docker, or Git settings modified.
-- Public GitHub repository `https://github.com/Josh-Sasua/who-wants-to-be-a-chef` configured as `origin`; `main` and `develop` published with upstream tracking.
-- `CHEF-002` approved with corrections to `ADR-002` and `ADR-006`, applied across affected documents.
-
----
+- The domain model and detailed specifications are written. No application code, migrations, or dependencies were added.
+- Checked by script: links, JSON examples, module and ticket cycles, XP milestones, rating examples, and requirement coverage. All Mermaid diagrams were rendered with Mermaid 11 without errors.
+- The 26 product decisions are applied. `ADR-010` and `ADR-012` to `ADR-017` are accepted, and `ADR-019` to `ADR-021` were added.
+- The approved requirements are in [REQUIREMENTS_TRACEABILITY.md](./REQUIREMENTS_TRACEABILITY.md). Previous chats are not needed.
 
 ## 3. Pending Tasks
 
-1. Owner review of `CHEF-003` and authorization to start `CHEF-004`.
-2. `CHEF-004` & `CHEF-005` — Complete detailed domain modeling and physical PostgreSQL schema design before writing application code.
+1. Final external review of `CHEF-004` on `features/CHEF-004`. Check publication with `git branch -vv`.
+2. Only with owner approval: integrate into `develop` and mark `CHEF-004` as `DONE`.
+3. Then start `CHEF-005` on a new branch from `develop`.
+4. Answer OD-30 before `CHEF-014`, and the other [open decisions](./DECISIONS.md#open-product-decisions) before their tickets.
 
----
+## 4. Known Blockers
 
-## 4. Known Blockers & Deferred Prerequisites
-
-- **No blockers for `CHEF-004`.** The repository is public: never commit secrets or personal data, because pushed history is publicly visible.
-- **Before `CHEF-006` (Backend Bootstrap):** Ensure project-scoped terminal/IDE configuration resolves JDK 21 (`javac` 21.x) without altering global `JAVA_HOME`, and ensure Docker Desktop Engine is running for Testcontainers verification.
-- **Before `CHEF-007` (Frontend Bootstrap):** Provide a project-scoped Node.js 24 LTS (`>=24.15.0`) binary/path override for this workspace without changing the globally active Node.js version, and invoke commands via Git Bash or `npm.cmd`.
-- **Before `CHEF-019` (Visual Identity):** Owner reference photographs required for **Cheferino** and **Cheferina** character design.
-- **Before `CHEF-021` (Android Integration):** Deferred Android Studio and Android SDK installation.
-
----
+- **`CHEF-005`:** must not start before `CHEF-004` is integrated.
+- **`CHEF-006`:** needs a project-scoped JDK 21, without changing the global `JAVA_HOME`, and a running Docker Engine for Testcontainers.
+- **`CHEF-007`:** needs a project-scoped Node.js 24 LTS (`>=24.15.0`), without changing the global version.
+- **`CHEF-019`:** needs reference photographs. **`CHEF-021`:** needs Android Studio.
+- The repository is public: never commit secrets or personal data.
 
 ## 5. Next Recommended Action
 
-Once authorized by the owner, start `CHEF-004` from `develop` on a `features/CHEF-004` branch, following the [Git workflow](./DEVELOPMENT_SETUP.md#6-git-workflow).
+Wait for the final review of `CHEF-004`. Do not merge, open a pull request, or start `CHEF-005` without authorization.
 
----
+## 6. Where to Read
 
-## 6. Relevant Documentation References
-
-- Agent startup protocol: [`.github/copilot-instructions.md`](../.github/copilot-instructions.md)
-- Vision & status: [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md), [PROJECT_STATUS.md](./PROJECT_STATUS.md)
-- Decisions & setup: [DECISIONS.md](./DECISIONS.md), [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md)
-- Architecture & data: [ARCHITECTURE.md](./ARCHITECTURE.md), [DATABASE.md](./DATABASE.md), [API.md](./API.md)
-- Execution plan: [ROADMAP.md](./ROADMAP.md), [BACKLOG.md](./BACKLOG.md), [CHANGELOG.md](./CHANGELOG.md)
+- Agent rules: [copilot-instructions.md](../.github/copilot-instructions.md)
+- Product: [PROJECT_OVERVIEW.md](./PROJECT_OVERVIEW.md), [BUSINESS_REQUIREMENTS.md](./BUSINESS_REQUIREMENTS.md)
+- Domain: [DOMAIN_MODEL.md](./domain/DOMAIN_MODEL.md), [MODULE_BOUNDARIES.md](./domain/MODULE_BOUNDARIES.md), [ENTITY_RELATIONSHIPS.md](./domain/ENTITY_RELATIONSHIPS.md)
+- Architecture: [ARCHITECTURE.md](./ARCHITECTURE.md), [DECISIONS.md](./DECISIONS.md)
+- Plan: [ROADMAP.md](./ROADMAP.md), [BACKLOG.md](./BACKLOG.md)
+- Setup and Git: [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md)

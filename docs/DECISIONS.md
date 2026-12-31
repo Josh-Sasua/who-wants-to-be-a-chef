@@ -1,6 +1,6 @@
 # Architectural & Technical Decisions (ADR Log)
 
-Statuses: `ACCEPTED` | `PRELIMINARY` | `SUPERSEDED` | `DEPRECATED`
+Statuses: `PROPOSED` (needs product owner approval) | `ACCEPTED` | `PRELIMINARY` | `SUPERSEDED` | `DEPRECATED`
 
 ---
 
@@ -47,8 +47,8 @@ Statuses: `ACCEPTED` | `PRELIMINARY` | `SUPERSEDED` | `DEPRECATED`
 
 ## ADR-007: Table-Based Content Localization (`*_translations`)
 - **Status:** `ACCEPTED`
-- **Context:** Launch requires ~400 recipes and ~6,000 quiz questions in Italian (`it`) and English (`en`), with future expansion to additional languages and countries.
-- **Decision:** Store translatable domain fields in normalized `*_translations` tables keyed by `(entity_id, locale_code)` and UI chrome strings in `frontend/src/assets/i18n/{locale}.json`.
+- **Context:** Launch requires ~400 recipes and 6,000 to 10,000 quiz questions in Italian (`it`) and English (`en`), with future expansion to additional languages and countries.
+- **Decision:** Store translatable domain fields in normalized `*_translations` tables keyed by `(entity_id, locale_code)` and UI chrome strings in the i18n files of each frontend application (paths in [FRONTEND_STRUCTURE.md](./architecture/FRONTEND_STRUCTURE.md)).
 - **Rationale:** Preserves relational integrity, indexing, and future language extensibility without schema-altering column proliferation.
 
 ## ADR-008: Dual Progression Metrics (Learning XP vs. Competitive Rating)
@@ -56,3 +56,147 @@ Statuses: `ACCEPTED` | `PRELIMINARY` | `SUPERSEDED` | `DEPRECATED`
 - **Context:** Combining cumulative study effort with 1v1 matchmaking skill in a single score punishes experimentation or distorts fair matchmaking.
 - **Decision:** Maintain monotonic **Learning XP** (progression, levels, recipe mastery) completely separate from skill-based **Competitive Rating** (asynchronous 1v1 matchmaking and ranked leaderboards).
 - **Rationale:** Encourages risk-free learning and recipe exploration alongside fair competitive play.
+
+## ADR-009: Hybrid Learning Progression
+- **Status:** `ACCEPTED`
+- **Context:** Levels alone do not describe what a user can cook.
+- **Decision:** Combine global level, regional progress, and reusable cooking skills. Lesson availability and recipe unlocking are separate states, and prerequisites are typed data checked for cycles and reachability.
+- **Rationale:** Skills work across regions and countries, and separate states prevent circular unlock conditions.
+- **Details:** [LEARNING_SYSTEM.md](./game/LEARNING_SYSTEM.md)
+
+## ADR-010: Asynchronous Match Format
+- **Status:** `ACCEPTED`, including the seven-turn structure and answer visibility
+- **Context:** Matches must work without players online at the same time and without permanently running game servers.
+- **Decision:** Two players, six rounds of three questions, 20 seconds per question, 24 hours per turn, same questions for both. Time and points are decided by the server. Answers become visible when both players finish the round. Extended time is allowed outside ranked mode.
+- **Review of differences:** the turn structure was compared with the approved requirements and has no conflicts. It adds one consequence: turns 2 to 6 contain six questions. Reward limits per mode are still open in OD-31.
+- **Rationale:** Simple REST requests and stored deadlines are enough.
+- **Details:** [MULTIPLAYER.md](./game/MULTIPLAYER.md)
+
+## ADR-011: Immutable Published Content
+- **Status:** `ACCEPTED` in principle; mechanisms are refined in `CHEF-005`
+- **Context:** Corrections must not change active lessons, matches, or history.
+- **Decision:** Published versions never change. Sessions point to exact versions, and progress points to the stable item. Recipe questions record the recipe version they were checked against.
+- **Rationale:** Results stay explainable, and both players always see the same content.
+- **Details:** [VERSIONING_STRATEGY.md](./architecture/VERSIONING_STRATEGY.md)
+
+## ADR-012: Elo Rating with Seasons
+- **Status:** `ACCEPTED`, with preliminary configurable values. Placement display and abandonment limits are still proposed (OD-31)
+- **Context:** Ranked matches need a measure of skill that is independent of XP.
+- **Decision:** Use Elo from 1000 with K = 32 for everyone, a floor of 0, and a seasonal reset halfway toward 1000. The earlier proposal of four K-factors was not adopted.
+- **Rationale:** Elo is well known, easy to explain, and cheap to compute.
+- **Details:** [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md)
+
+## ADR-013: Single Cosmetic Currency with a Ledger
+- **Status:** `ACCEPTED`
+- **Context:** Rewards must motivate without selling advantages.
+- **Decision:** Chef Coins are the only currency and buy only cosmetics and streak freezes. Every change is an immutable ledger entry with a unique source.
+- **Rationale:** The ledger prevents double rewards and makes corrections traceable.
+- **Details:** [VIRTUAL_ECONOMY.md](./game/VIRTUAL_ECONOMY.md)
+
+## ADR-014: Consolidated Modules with One-way Dependencies
+- **Status:** `ACCEPTED`
+- **Context:** 31 functional areas are too many for separate modules, and free dependencies would create cycles.
+- **Decision:** Use 23 modules in a fixed order. A module depends only on modules listed before it, and ports invert the few necessary exceptions. The modules are logical boundaries inside one application. A package is created only when its first ticket needs it.
+- **Rationale:** Cycles become impossible and can be tested automatically.
+- **Details:** [MODULE_DEPENDENCIES.md](./architecture/MODULE_DEPENDENCIES.md)
+
+## ADR-015: Backoffice as a Separate Application in the Same Workspace
+- **Status:** `ACCEPTED`
+- **Context:** The Backoffice is for desktop and staff; the player app is for touch and the public.
+- **Decision:** Use one Angular CLI workspace in `frontend/` with the projects `chef-app`, `chef-backoffice`, and `shared`, without Nx.
+- **Rationale:** Admin code stays out of the Android app, with independent releases and no extra tool.
+- **Details:** [BACKOFFICE.md](./admin/BACKOFFICE.md)
+
+## ADR-016: Guest Upgrade in Place
+- **Status:** `ACCEPTED`
+- **Context:** Registration must keep progress without loss or duplication.
+- **Decision:** Registration adds credentials to the guest account, which keeps its identifier. Signing in to a different existing account does not merge data in the MVP.
+- **Rationale:** Without copying, the operation is naturally atomic and cannot be used to duplicate rewards.
+- **Details:** [USER_PROFILES.md](./product/USER_PROFILES.md)
+
+## ADR-017: Atomic Rewards and Transactional Outbox
+- **Status:** `ACCEPTED`
+- **Context:** XP, coins, and rating must be exact. Missions and notifications can arrive moments later.
+- **Decision:** Settle rewards with direct calls in one transaction. Send other reactions through an outbox table, processed in the application.
+- **Rationale:** Reliable without a message broker or additional cost.
+- **Details:** [DATA_FLOWS.md](./architecture/DATA_FLOWS.md)
+
+## ADR-018: Typed and Versioned Game Configuration
+- **Status:** `ACCEPTED` in principle; the storage design is refined in `CHEF-005`
+- **Context:** Balancing needs changes without releases, but not during active sessions.
+- **Decision:** Keep game values as validated, versioned data with effective dates and snapshots. Executable rules are not allowed.
+- **Rationale:** Safe changes, simple rollback, and explainable rewards.
+- **Details:** [GAME_CONFIGURATION.md](./admin/GAME_CONFIGURATION.md)
+
+## ADR-019: Global Mastery After Level 50
+- **Status:** `ACCEPTED` in principle; thresholds, titles, and rewards are `PRELIMINARY`
+- **Context:** Active players reach level 50 long before they finish the catalog, and their XP must keep its value.
+- **Decision:** Keep one lifetime XP total. Above the XP of the maximum level, a configurable track gives permanent mastery tiers without reset or competitive advantage. New tiers need only configuration.
+- **Rationale:** With a single total, XP cannot be counted twice, and the level cap can rise later without losing awards.
+- **Details:** [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md)
+
+## ADR-020: Catalog Editions for Completion Achievements
+- **Status:** `ACCEPTED` for the outcome (new recipes never revoke achievements); the edition mechanism is refined in `CHEF-005`
+- **Context:** The catalog grows, but "completed Italy" must keep its meaning.
+- **Decision:** Regional and country achievements refer to a finalized, fixed list of recipes. Current percentages are calculated separately.
+- **Rationale:** History stays true, and small catalogs in the alpha and beta cannot grant easy completion rewards.
+- **Details:** [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md#8-regional-and-country-completion)
+
+## ADR-021: Questions Independent of Recipes
+- **Status:** `ACCEPTED`
+- **Context:** Food safety, ingredients, techniques, and culture do not belong to one recipe.
+- **Decision:** A question has a scope and optional links to recipes, skills, ingredients, and regions, plus at least one category. The recipe is never a mandatory foreign key of a question.
+- **Rationale:** The same engine serves lessons, matches, and training, without artificial recipes.
+- **Details:** [QUIZ_ENGINE.md](./game/QUIZ_ENGINE.md#11-associations)
+
+---
+
+## Open Product Decisions
+
+These points came up while applying the approved decisions. The recommendation is only a working assumption.
+
+| ID | Question | Recommendation | Needed before |
+|---|---|---|---|
+| OD-27 | Are the mastery thresholds totals since level 50 (Mastery V at 50000) or the cost of each tier (150000 in total)? | Totals | `CHEF-051` |
+| OD-28 | How do tiers continue after Mastery V? | Linear, 10000 XP each | `CHEF-051` |
+| OD-29 | Guests can earn Chef Coins. Can they also spend them? | Yes, because items stay with the account after registration | `CHEF-030` |
+| OD-30 | OD-24 mentions first-completion rewards. Are the perfect XP and coins also paid once per recipe? | Yes | `CHEF-014` |
+| OD-31 | Match details: draw reward, training rewards, friendly limit, victory limit, XP limit for casual, abandonment block, placement display? | Draw 15 XP; training none; 3 friendly matches a day; coins for 5 victories a day; XP for 10 casual matches a day; 24-hour ranked block after 3 forfeits in 7 days; placement for 10 matches | `CHEF-017`, `CHEF-046` |
+| OD-32 | What do mastery tiers and the two Italian catalog achievements give? | Tiers: cosmetics only. Achievements: 500 coins each, plus a title | `CHEF-051`, `CHEF-052` |
+
+Smaller technical values marked **(proposed)** in the detailed documents can be confirmed in the ticket that implements them.
+
+---
+
+## Resolved Product Decisions
+
+Approved by the product owner on 2026-12-31. The first recommendation is kept as history.
+
+| ID | Question | First recommendation | Approved outcome |
+|---|---|---|---|
+| OD-01 | Scope of the difficulty multiplier | Question XP, completion, perfect, and record bonuses | Question XP and lesson-related completion bonuses |
+| OD-02 | Several helps on one question | One 50% reduction | One 50% reduction, never stacked |
+| OD-03 | Helps and stars | No effect | No effect |
+| OD-04 | Repetition within 24 hours | 10% | 10% of repeatable XP |
+| OD-05 | Personal record bonus | 5 XP x difficulty per additional correct answer | As recommended, never twice for the same score |
+| OD-06 | Daily cap for repeated lessons | 200 XP | 200 XP, without limiting first-time progress |
+| OD-07 | Starter recipes | Recipe and lesson both open | **One per available region**, fully unlocked: 20 open and 380 to unlock |
+| OD-08 | Answer visibility in matches | After both finish the round | As recommended, with rules for expired and abandoned matches |
+| OD-09 | Extended time | Training and friendly | **All modes except ranked**; ranked stays at 20 seconds |
+| OD-10 | Ranked questions on locked recipes | Allowed, without the procedure | As recommended |
+| OD-11 | Rewards by mode | Ranked and casual in full, friendly limited, training none | Ranked and casual pay, friendly is limited, training never affects the rating. Details in OD-31 |
+| OD-12 | Elo parameters | K 40/32/24/16, floor 0, 50% reset | **K 32 for everyone**, floor 0, reset halfway toward 1000, three-month seasons |
+| OD-13 | Guest signing in to an existing account | No merge | No automatic merge, clear warning; new registration keeps progress |
+| OD-14 | Guest coins and modes | Coins yes, casual no | Guests earn coins and can train; no casual, ranked, or friendly. Spending in OD-29 |
+| OD-15 | Weekly missions | Two | Two, plus three daily |
+| OD-16 | Coin income and freeze price | Measure in the alpha; 200 | As recommended; values unchanged until measured |
+| OD-17 | Level 50 in about 77 days | Accept for the alpha | Accepted for the alpha, review before the beta |
+| OD-18 | Backoffice location | Separate application in the workspace | Approved, without Nx |
+| OD-19 | Approval by a single administrator | Audited exception | Audited exception for `SUPER_ADMIN`; the normal workflow stays separate |
+| OD-20 | Skill milestones | 1, 3, 8 | Basic 1, Intermediate 3, Advanced 8 **distinct** lessons |
+| OD-21 | Street food and single-course meals in matches | Regional cuisine | May appear there; recipe categories do not change |
+| OD-22 | AI quotas and budget | 0, 5, 50; budget to be decided | 0, 5, 50; **monthly budget 0 EUR**, AI disabled, no paid request with a zero budget |
+| OD-23 | Name and titles | Specialist review | Provisional until a trademark review; no legal clearance claimed |
+| OD-24 | Repetition of completion rewards | Once per recipe | Once per recipe, also across content versions. Perfect bonus in OD-30 |
+| OD-25 | Module consolidation | Approve | 23 logical modules approved, not microservices |
+| OD-26 | Streak milestones after a broken streak | Once per user | Once per user and milestone |

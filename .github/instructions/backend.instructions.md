@@ -8,7 +8,7 @@ Authoritative specification: [docs/BACKEND.md](../../docs/BACKEND.md), [docs/API
 
 ## Core Architecture & Stack
 - Target **Java 21** and **Spring Boot 4.2.x** (preliminary until verified in `CHEF-006`) built exclusively via **Maven Wrapper** (`./mvnw` / `mvnw.cmd`) without modifying global `JAVA_HOME`.
-- Structure the application as a **modular monolith** with **package-by-feature** organization (`auth`, `profile`, `recipe`, `learning`, `quiz`, `multiplayer`, `leaderboard`, `gamification`, `assistant`, `shared`).
+- Structure the application as a **modular monolith** with **package-by-feature** organization (module list and allowed dependencies: [MODULE_DEPENDENCIES.md](../../docs/architecture/MODULE_DEPENDENCIES.md)).
 - Enforce explicit module boundaries: cross-module interaction goes through well-defined application services or domain events, never cross-feature repository reach-through.
 
 ## Dependency Injection, Persistence & Transactions

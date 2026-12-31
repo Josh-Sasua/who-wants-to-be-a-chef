@@ -16,7 +16,7 @@ Authoritative specification: [docs/PROJECT_OVERVIEW.md](../../docs/PROJECT_OVERV
 Every specification and status update must clearly separate:
 - **Confirmed requirements** (agreed product/environment constraints)
 - **Proposed requirements** (recommended design awaiting validation)
-- **Technical decisions** (recorded in [docs/DECISIONS.md](../../docs/DECISIONS.md) with status `ACCEPTED`, `PRELIMINARY`, `SUPERSEDED`, or `DEPRECATED`)
+- **Technical decisions** (recorded in [docs/DECISIONS.md](../../docs/DECISIONS.md) with status `PROPOSED`, `ACCEPTED`, `PRELIMINARY`, `SUPERSEDED`, or `DEPRECATED`)
 - **Open questions** (explicitly tracked items needing owner input)
 - **Implemented functionality** (verified code existing in the repository)
 - **Planned functionality** (scheduled in [docs/BACKLOG.md](../../docs/BACKLOG.md), not yet built)

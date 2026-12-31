@@ -28,7 +28,7 @@
 ## 3. AI & API Quota Safeguards (`CHEF-018`)
 
 If an external LLM provider is ever connected in a future environment:
-1. Enforce `AI_DAILY_REQUEST_LIMIT_PER_USER` and a global daily circuit-breaker cap on the backend.
+1. Enforce per-user quotas and global daily and monthly spending limits on the backend ([AI_ASSISTANT.md](./AI_ASSISTANT.md#6-quotas-and-budgets)).
 2. Cap prompt input characters and `max_tokens` output per response.
 3. Cache canonical FAQ/substitution answers per `(recipe_id, step_id, locale)` where safe.
 4. Automatically fall back to static Cheferino/Cheferina curated tips if the quota or timeout threshold is reached—never failing the user's cooking session.
@@ -40,3 +40,17 @@ If an external LLM provider is ever connected in a future environment:
 - **Google Play Console Developer Registration (`CHEF-023`):** Google charges a standard one-time registration fee (`$25 USD` historically) to publish on Google Play. Not required until `CHEF-023`.
 - **Custom Domain (Optional, `CHEF-022`):** Optional annual domain cost if a custom Web domain is desired instead of a platform subdomain during early MVP testing.
 - **Future iOS Expansion (Post-MVP):** Apple Developer Program requires an annual fee (`$99 USD/year`) and macOS build access; therefore iOS is intentionally deferred until Android/Web validation justifies it.
+
+---
+
+## 5. Cost Drivers to Watch
+
+| Driver | Why | Response |
+|---|---|---|
+| Images | About 2.4 GB in storage, and traffic for each user ([estimate](./product/MEDIA_MANAGEMENT.md#6-cost)) | Small renditions, long caching |
+| Always-on backend | Turn expiration and notifications suffer if free hosting sleeps | Check deadlines on access; decide hosting in `CHEF-022` |
+| Email | Recovery and verification | Use a free tier first, with limits |
+| Generative AI | Cost per request | Disabled by default, with budgets |
+| Human work | Review and translation of content | Measure the time per recipe in the alpha |
+
+**Premium assumptions, not approved prices:** 2.99 EUR a month or 24.99 EUR a year, before store fees and taxes. At 50 AI requests a day, one Premium user could cost more than they pay. Check real provider prices before offering that quota.
