@@ -140,29 +140,47 @@ The first player still knows the questions, so sharing the *questions* cannot be
 - **Ranked:** start within ±100 rating and widen by 50 every hour, up to ±400 **(proposed)**. Question difficulty follows the average rating of the two players.
 - **Casual:** the pool is questions on recipes unlocked by both, plus general categories. If it is too small, starter recipes are used.
 - **Friendly:** the challenger chooses at least three categories and the difficulty.
-- The same two players cannot meet in ranked more than 3 times in 24 hours **(proposed)**.
+- The same two players can start at most 3 ranked matches against each other within 24 hours.
 - Blocked users are never matched.
-- A player can have at most 10 active matches **(proposed)**.
+- A player can have at most 10 active matches. Training matches do not count **(proposed)**. At the limit, new matches and challenges wait until one ends; active ones continue.
+- After three ranked forfeits within 7 days, ranked matchmaking is suspended for 24 hours. Active matches and other modes stay available. A forfeit counts toward one suspension only **(proposed)**.
 
 ## 8. Settlement
 
-A finished match is settled once, in one transaction: result, rating (`RANKED` only), XP, and coins. The unique key is `match:{matchId}:{userId}`. See [DATA_FLOWS.md](../architecture/DATA_FLOWS.md#3-reward-settlement).
+A finished match is settled once, in one transaction: result, rating (`RANKED` only), XP, and coins. The unique key is `match:{matchId}:{userId}`. A ranked match belongs to the season in which it started ([COMPETITIVE_RATING.md](./COMPETITIVE_RATING.md#5-seasons)). See [DATA_FLOWS.md](../architecture/DATA_FLOWS.md#3-reward-settlement).
 
 | Result | XP | Coins |
 |---|---|---|
 | Victory | 25 | 15 |
-| Draw (proposed) | 15 | 0 |
+| Draw | 15 | 0 |
 | Completed defeat | 10 | 0 |
 | Forfeiting player | 0 | 0 |
 
 | Mode | Rewards | Rating |
 |---|---|---|
 | `RANKED` | Yes | Yes |
-| `CASUAL` | Yes | No |
-| `FRIENDLY` | Limited: the first 3 completed matches a day **(number proposed)** | No |
-| `TRAINING` | None **(proposed)** | Never |
+| `CASUAL` | Yes, at most 200 XP a day | No |
+| `FRIENDLY` | Only the first 3 matches settled each day | No |
+| `TRAINING` | None | Never |
 
-Coins are paid for at most 5 victories a day **(proposed)**. These limits, the draw reward, and a possible XP limit for casual matches are in OD-31.
+At most **5 victories a day pay coins**, counted across ranked, casual, and friendly together.
+
+### Applying the limits
+
+1. Limits are counted per user, on the user's local date at settlement. The timezone rules in [GAMIFICATION.md](./GAMIFICATION.md#12-timezones-and-daylight-saving) prevent an extra day.
+2. Matches count in the order in which they are settled. The daily counters are updated in the settlement transaction, so simultaneous results cannot exceed a limit.
+3. If a casual reward would exceed 200 XP, only the remaining part is paid. With 190 XP already earned, a victory pays 10 XP.
+4. A friendly match that settles without a reward for a player, because of a forfeit, does not use one of their three.
+5. A limit never stops play. The match still counts for the result, history, statistics, and, in ranked, the rating. The app says before the match when no reward is available.
+
+**Examples for one day**
+
+| Already today | New result | XP | Coins |
+|---|---|---|---|
+| 5 paid victories, 100 casual XP | Casual victory | 25 | 0 |
+| 5 paid victories | Ranked victory | 25 | 0, the rating changes normally |
+| 3 friendly matches paid | Friendly victory | 0 | 0 |
+| 190 casual XP, 2 paid victories | Casual victory | 10 | 15 |
 
 ## 9. Match History
 

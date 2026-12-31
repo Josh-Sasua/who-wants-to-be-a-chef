@@ -9,8 +9,7 @@
 | Recipe book, lessons, progression, achievements | Yes | Yes |
 | Training matches | Yes | Yes |
 | Static chef assistance | Yes | Yes |
-| Missions, streaks, earning coins | Yes | Yes |
-| Spending coins on cosmetics | Yes (proposed, OD-29) | Yes |
+| Missions, streaks, earning and spending coins | Yes | Yes |
 | View leaderboards | Yes | Yes |
 | Appear in leaderboards | No | Yes |
 | Ranked, friendly, casual matches | No | Yes |
@@ -66,7 +65,7 @@ sequenceDiagram
     end
 ```
 
-- XP, coins, items, streaks, unlocked recipes, and favorites stay as they are.
+- XP, mastery, wallet, cosmetic inventory, equipped items, streaks, unlocked recipes, and favorites stay as they are.
 - Leaderboards include the user from the upgrade onward. XP earned as a guest counts in all-time totals, but not in the current weekly, monthly, or seasonal period **(proposed)**.
 - A username that is taken can be reported. An email that already exists must not be revealed: the message is generic, and the owner of the address is informed by email.
 - Rate limits and the verified-email requirement for ranked play reduce mass account creation.

@@ -1,6 +1,6 @@
 # Development Roadmap
 
-**Current position:** Foundation. `CHEF-001` to `CHEF-003` are `DONE`, `CHEF-004` is `IN_REVIEW`. Tickets, dependencies, and order are in [BACKLOG.md](./BACKLOG.md).
+**Current position:** Foundation. On `develop`, `CHEF-001` to `CHEF-004` are `DONE` and `CHEF-005` is `READY`. Tickets, dependencies, and order are in [BACKLOG.md](./BACKLOG.md).
 
 The complete approved scope stays in the plan. Stages decide **when** something is delivered, not whether.
 
@@ -62,6 +62,17 @@ The release can happen with fewer recipes only if the product owner decides so.
 ## 6. Post-MVP
 
 Premium foundations, offline recipe book, community, iOS, social login, voice, more countries and languages.
+
+### Keeping players after the catalog
+
+Players who finish all recipes earn much less XP ([simulation](./game/LEVELS_AND_XP.md#after-the-catalog)). These approved future activities give them new reasons to return (`CHEF-053`). They are not part of the MVP:
+
+- Weekly review challenges.
+- Themed quizzes.
+- Gastronomic events.
+- Seasonal cooking events.
+- Advanced mastery challenges.
+- Periodic expansions of the recipe catalog, as new [catalog editions](./game/MASTERY_SYSTEM.md#8-regional-and-country-completion).
 
 ## Main Risks
 

@@ -68,7 +68,7 @@ Statuses: `PROPOSED` (needs product owner approval) | `ACCEPTED` | `PRELIMINARY`
 - **Status:** `ACCEPTED`, including the seven-turn structure and answer visibility
 - **Context:** Matches must work without players online at the same time and without permanently running game servers.
 - **Decision:** Two players, six rounds of three questions, 20 seconds per question, 24 hours per turn, same questions for both. Time and points are decided by the server. Answers become visible when both players finish the round. Extended time is allowed outside ranked mode.
-- **Review of differences:** the turn structure was compared with the approved requirements and has no conflicts. It adds one consequence: turns 2 to 6 contain six questions. Reward limits per mode are still open in OD-31.
+- **Review of differences:** the turn structure was compared with the approved requirements and has no conflicts. It adds one consequence: turns 2 to 6 contain six questions. Reward limits per mode are defined in OD-31.
 - **Rationale:** Simple REST requests and stored deadlines are enough.
 - **Details:** [MULTIPLAYER.md](./game/MULTIPLAYER.md)
 
@@ -80,7 +80,7 @@ Statuses: `PROPOSED` (needs product owner approval) | `ACCEPTED` | `PRELIMINARY`
 - **Details:** [VERSIONING_STRATEGY.md](./architecture/VERSIONING_STRATEGY.md)
 
 ## ADR-012: Elo Rating with Seasons
-- **Status:** `ACCEPTED`, with preliminary configurable values. Placement display and abandonment limits are still proposed (OD-31)
+- **Status:** `ACCEPTED`, with preliminary configurable values. Season transitions are defined in `ADR-022`
 - **Context:** Ranked matches need a measure of skill that is independent of XP.
 - **Decision:** Use Elo from 1000 with K = 32 for everyone, a floor of 0, and a seasonal reset halfway toward 1000. The earlier proposal of four K-factors was not adopted.
 - **Rationale:** Elo is well known, easy to explain, and cheap to compute.
@@ -129,10 +129,10 @@ Statuses: `PROPOSED` (needs product owner approval) | `ACCEPTED` | `PRELIMINARY`
 - **Details:** [GAME_CONFIGURATION.md](./admin/GAME_CONFIGURATION.md)
 
 ## ADR-019: Global Mastery After Level 50
-- **Status:** `ACCEPTED` in principle; thresholds, titles, and rewards are `PRELIMINARY`
+- **Status:** `ACCEPTED`; values are configurable, and titles are provisional (OD-23)
 - **Context:** Active players reach level 50 long before they finish the catalog, and their XP must keep its value.
-- **Decision:** Keep one lifetime XP total. Above the XP of the maximum level, a configurable track gives permanent mastery tiers without reset or competitive advantage. New tiers need only configuration.
-- **Rationale:** With a single total, XP cannot be counted twice, and the level cap can rise later without losing awards.
+- **Decision:** Keep one lifetime XP total. Above 75000 XP, a configurable track gives a permanent mastery tier every 10000 XP, without a maximum, reset, or competitive advantage. The starting point never moves, even if the maximum level rises.
+- **Rationale:** With a single total, XP is recorded once. A fixed starting point keeps earned tiers and partial progress when levels are added. A first draft with a moving starting point was rejected for this reason.
 - **Details:** [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md)
 
 ## ADR-020: Catalog Editions for Completion Achievements
@@ -149,20 +149,19 @@ Statuses: `PROPOSED` (needs product owner approval) | `ACCEPTED` | `PRELIMINARY`
 - **Rationale:** The same engine serves lessons, matches, and training, without artificial recipes.
 - **Details:** [QUIZ_ENGINE.md](./game/QUIZ_ENGINE.md#11-associations)
 
+## ADR-022: Season Assignment and Transition
+- **Status:** `ACCEPTED` for assignment by start time and the 7-day grace period, as decided by the product owner. The mechanism below was defined at their request
+- **Context:** Asynchronous matches can end after their season. Their results must count without changing ratings already in use in the new season.
+- **Decision:** A ranked match belongs to the season in which it starts. Each user has one rating per season. The next opening rating is calculated from the rating at the exact end of the previous season, and late results change only the old season.
+- **Alternatives rejected:** Assigning matches to the season in which they end lets players choose the season. Recalculating the new rating after late results changes matches already played. A pause between seasons stops ranked play for a week.
+- **Rationale:** The result does not depend on the order in which late matches finish.
+- **Details:** [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md#5-seasons)
+
 ---
 
 ## Open Product Decisions
 
-These points came up while applying the approved decisions. The recommendation is only a working assumption.
-
-| ID | Question | Recommendation | Needed before |
-|---|---|---|---|
-| OD-27 | Are the mastery thresholds totals since level 50 (Mastery V at 50000) or the cost of each tier (150000 in total)? | Totals | `CHEF-051` |
-| OD-28 | How do tiers continue after Mastery V? | Linear, 10000 XP each | `CHEF-051` |
-| OD-29 | Guests can earn Chef Coins. Can they also spend them? | Yes, because items stay with the account after registration | `CHEF-030` |
-| OD-30 | OD-24 mentions first-completion rewards. Are the perfect XP and coins also paid once per recipe? | Yes | `CHEF-014` |
-| OD-31 | Match details: draw reward, training rewards, friendly limit, victory limit, XP limit for casual, abandonment block, placement display? | Draw 15 XP; training none; 3 friendly matches a day; coins for 5 victories a day; XP for 10 casual matches a day; 24-hour ranked block after 3 forfeits in 7 days; placement for 10 matches | `CHEF-017`, `CHEF-046` |
-| OD-32 | What do mastery tiers and the two Italian catalog achievements give? | Tiers: cosmetics only. Achievements: 500 coins each, plus a title | `CHEF-051`, `CHEF-052` |
+There are no open product decisions. OD-01 to OD-32 are resolved below. Add new questions here, with the next free number.
 
 Smaller technical values marked **(proposed)** in the detailed documents can be confirmed in the ticket that implements them.
 
@@ -184,10 +183,10 @@ Approved by the product owner on 2026-12-31. The first recommendation is kept as
 | OD-08 | Answer visibility in matches | After both finish the round | As recommended, with rules for expired and abandoned matches |
 | OD-09 | Extended time | Training and friendly | **All modes except ranked**; ranked stays at 20 seconds |
 | OD-10 | Ranked questions on locked recipes | Allowed, without the procedure | As recommended |
-| OD-11 | Rewards by mode | Ranked and casual in full, friendly limited, training none | Ranked and casual pay, friendly is limited, training never affects the rating. Details in OD-31 |
+| OD-11 | Rewards by mode | Ranked and casual in full, friendly limited, training none | Ranked and casual pay, friendly is limited, training never affects the rating. Limits in OD-31 |
 | OD-12 | Elo parameters | K 40/32/24/16, floor 0, 50% reset | **K 32 for everyone**, floor 0, reset halfway toward 1000, three-month seasons |
 | OD-13 | Guest signing in to an existing account | No merge | No automatic merge, clear warning; new registration keeps progress |
-| OD-14 | Guest coins and modes | Coins yes, casual no | Guests earn coins and can train; no casual, ranked, or friendly. Spending in OD-29 |
+| OD-14 | Guest coins and modes | Coins yes, casual no | Guests earn coins and can train; no casual, ranked, or friendly. Spending confirmed in OD-29 |
 | OD-15 | Weekly missions | Two | Two, plus three daily |
 | OD-16 | Coin income and freeze price | Measure in the alpha; 200 | As recommended; values unchanged until measured |
 | OD-17 | Level 50 in about 77 days | Accept for the alpha | Accepted for the alpha, review before the beta |
@@ -197,6 +196,12 @@ Approved by the product owner on 2026-12-31. The first recommendation is kept as
 | OD-21 | Street food and single-course meals in matches | Regional cuisine | May appear there; recipe categories do not change |
 | OD-22 | AI quotas and budget | 0, 5, 50; budget to be decided | 0, 5, 50; **monthly budget 0 EUR**, AI disabled, no paid request with a zero budget |
 | OD-23 | Name and titles | Specialist review | Provisional until a trademark review; no legal clearance claimed |
-| OD-24 | Repetition of completion rewards | Once per recipe | Once per recipe, also across content versions. Perfect bonus in OD-30 |
+| OD-24 | Repetition of completion rewards | Once per recipe | Once per recipe, also across content versions. Perfect bonus confirmed in OD-30 |
 | OD-25 | Module consolidation | Approve | 23 logical modules approved, not microservices |
 | OD-26 | Streak milestones after a broken streak | Once per user | Once per user and milestone |
+| OD-27 | Meaning of the mastery thresholds | Totals since level 50 | Cumulative: 85000, 95000, 105000, 115000, and 125000 XP |
+| OD-28 | Progress after Mastery V | Linear, 10000 XP each | Linear, without a maximum, configurable. **A level expansion must not move the next threshold**, which replaced the first design |
+| OD-29 | Guests spending coins | Yes | Guests earn and spend; wallet, inventory, and equipped items survive registration |
+| OD-30 | Repetition of the perfect bonus | Once per recipe | Once per user and stable recipe, across versions and translations |
+| OD-31 | Match rewards and limits | Draw 15 XP; training none; 3 friendly; 5 paid victories; 10 casual matches; suspension after 3 forfeits | As recommended, but the casual limit is **200 XP a day**. Also 10 active matches and 3 ranked matches per opponent in 24 hours. The placement display was not decided and stays a proposal |
+| OD-32 | Rewards for mastery and Italian achievements | Cosmetics; 500 coins and a title each | I to V: title and frame. From VI: numbered badge. Every 10 tiers: exclusive cosmetic. Italian mastery: 500 coins and title. Perfect: 500 coins and legendary uniform |

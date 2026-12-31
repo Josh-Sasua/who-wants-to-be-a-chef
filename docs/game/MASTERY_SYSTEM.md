@@ -1,13 +1,13 @@
 # Mastery System
 
-**Status:** Planned, not implemented (`CHEF-051`, `CHEF-052`). Principles are **confirmed**. Thresholds, titles, and rewards are **preliminary balancing proposals**. Open points: OD-27, OD-28, OD-32 in [DECISIONS.md](../DECISIONS.md#open-product-decisions).
+**Status:** Planned, not implemented (`CHEF-051`, `CHEF-052`). Principles, thresholds, progression, and rewards are **approved** as configurable initial values. Titles stay provisional until the trademark review (OD-23).
 
 ## 1. Seven Different Measures
 
 | Measure | What it describes | Based on | Can decrease |
 |---|---|---|---|
 | Global player level | Overall experience, 1 to 50 | Lifetime XP | No |
-| **Global mastery** | Progress after level 50 | Lifetime XP above 75000 | No |
+| **Global mastery** | Progress beyond 75000 XP, the threshold of level 50 | Lifetime XP above 75000 | No |
 | Recipe mastery | One recipe known perfectly | Three stars | No |
 | Regional mastery | Three stars on every recipe of a regional edition | Recipe stars | Award no, percentage yes |
 | Country mastery | Three stars on every recipe of a country edition | Recipe stars | Award no, percentage yes |
@@ -25,7 +25,7 @@ They never convert into each other. In the user interface, "Mastery" alone alway
 
 ## 3. Model
 
-There is only **one XP total**. Level and mastery are two readings of consecutive parts of it:
+There is only **one XP total**. Level and mastery are two readings of it:
 
 ```mermaid
 flowchart LR
@@ -39,30 +39,30 @@ flowchart LR
 | Concept | Meaning | Owner |
 |---|---|---|
 | `lifetimeXp` | Sum of all XP ledger entries | `progression` |
-| `MasteryTrack` | Versioned configuration: anchor, tiers, continuation rule | `configuration` |
+| `MasteryTrack` | Versioned configuration: anchor, tiers, continuation rule, recurring rewards | `configuration` |
 | `MasteryAward` | Permanent record that a user reached a tier. Unique per `(userId, tier)` | `progression` |
 | `masteryTier` | `max(highest award, tier calculated from XP)` | `progression` |
 
-No separate mastery XP is stored, so the same XP cannot be counted twice.
+The **anchor is always 75000 XP**. It does not depend on the maximum level. No separate mastery XP is stored, so XP is recorded only once.
 
 ## 4. Tiers
 
-| Tier | Additional XP after level 50 | Lifetime XP | Proposed title |
+| Tier | Additional XP after level 50 | Lifetime XP | Provisional title |
 |---|---|---|---|
 | I | 10000 | 85000 | Bronze Chef |
 | II | 20000 | 95000 | Silver Chef |
 | III | 30000 | 105000 | Gold Chef |
 | IV | 40000 | 115000 | Platinum Chef |
 | V | 50000 | 125000 | Diamond Chef |
-| VI and beyond | Continuation rule | | Diamond Chef, with the tier number |
+| VI and beyond | 10000 more per tier, without a maximum | `75000 + 10000 x tier` | None: numbered badge |
 
-**How the values are read (OD-27):** "additional cumulative XP" is the total since level 50, so each tier is 10000 XP after the previous one. If each value were instead the cost of its own tier, Mastery V would need 150000 additional XP, three times as much.
+The thresholds are **cumulative**: each tier is 10000 XP after the previous one, not the cost of its own tier.
 
 **Names:** Bronze, Silver, Gold, Platinum, and Diamond are also [rating divisions](./COMPETITIVE_RATING.md#1-divisions). To avoid confusion, mastery always shows "Chef" and its own icon, and the two never appear without a label. The titles are subject to the trademark review in OD-23.
 
 ### Track configuration
 
-New tiers and rules are data. The code knows only the rule types `LINEAR` and `INCREASING`.
+Tiers and rewards are data. Tiers beyond the listed ones follow the linear rule, so no code or configuration change is needed for each new tier.
 
 ```json
 {
@@ -76,20 +76,23 @@ New tiers and rules are data. The code knows only the rule types `LINEAR` and `I
     { "tier": 4, "additionalXp": 40000, "titleKey": "mastery.platinum" },
     { "tier": 5, "additionalXp": 50000, "titleKey": "mastery.diamond" }
   ],
-  "continuation": { "type": "LINEAR", "stepXp": 10000 }
+  "continuation": { "type": "LINEAR", "stepXp": 10000 },
+  "recurringRewards": [{ "everyTiers": 10, "rewardKey": "mastery.milestone" }]
 }
 ```
 
 For XP beyond the last listed tier: `tier = lastTier + floor((masteryXp - lastThreshold) / stepXp)`.
 
-Validation: tiers are consecutive, thresholds strictly increase, the anchor equals the XP of the maximum level, and the step is positive.
+Validation: tiers are consecutive, thresholds strictly increase, the step is positive, and the anchor never changes between versions of the track.
 
-### Linear or increasing after Mastery V? (OD-28)
+### Why linear
+
+An increasing cost (11000, then 1000 more per tier, up to 20000) was evaluated and not adopted:
 
 | Rule | Tier VI | Tier X | Tier XX |
 |---|---|---|---|
-| Linear: 10000 per tier | 60000 | 100000 | 200000 |
-| Increasing: 11000, then 1000 more per tier, up to 20000 | 61000 | 115000 | 305000 |
+| **Linear (approved)** | 60000 | 100000 | 200000 |
+| Increasing | 61000 | 115000 | 305000 |
 
 Average day on which each tier is reached, from the simulation in section 7:
 
@@ -99,14 +102,20 @@ Average day on which each tier is reached, from the simulation in section 7:
 | Regular | 345 / 347 | 421 / 447 | 860 / 1456 |
 | Highly active | 117 / 117 | 157 / 202 | 456 / 770 |
 
-**Recommendation: linear.** XP income already falls after the catalog is complete, so tiers become slower without raising their cost. An increasing rule would mostly punish casual players. If alpha data shows that active players advance too fast, the rule can change by configuration.
+XP income already falls after the catalog is complete, so tiers become slower without raising their cost. An increasing rule would mostly punish casual players.
 
 ## 5. Rewards
 
-**(proposed, OD-32)** Each tier gives cosmetics only: a title for tiers I to V, a profile frame, and from tier VI a number on the badge. No Chef Coins, because the [economy](./VIRTUAL_ECONOMY.md) already creates more than players can spend.
+| Milestone | Reward |
+|---|---|
+| Mastery I to V | Exclusive title and profile frame for each tier |
+| Mastery VI and beyond | Progressive badge with the tier number |
+| Every 10 tiers (X, XX, XXX, ...) | Exclusive cosmetic, in addition to the badge |
 
-- A reward is granted once per tier (`mastery:{user}:{tier}`).
+- Rewards are cosmetic only. Mastery gives no Chef Coins.
+- Each reward is granted once: `mastery:{user}:{tier}`, and `mastery-milestone:{user}:{tier}` for every tenth tier.
 - One XP award can cross several tiers. Each is granted, in order, in the same transaction.
+- If the cosmetic for a tenth tier has not been designed yet, the tier is granted normally and the item is recorded as owed. It is delivered once, when it becomes available.
 - Guests can reach mastery, and keep it when they register.
 - Mastery does not appear in rating leaderboards. Lifetime XP already has its own.
 
@@ -122,24 +131,30 @@ Average day on which each tier is reached, from the simulation in section 7:
 
 ### Expanding levels from 50 to 100
 
-XP above 75000 has already been rewarded by mastery. Rewarding the same XP again through new levels would count it twice. The expansion therefore works as follows:
+A new maximum level must not move a player's next mastery threshold. After an expansion, levels and mastery therefore advance **side by side**:
 
-1. Publish a new level table. Levels 1 to 50 keep their thresholds. Level 51 starts above 75000.
-2. Publish track version 2. Its anchor is the XP of level 100.
-3. Players immediately get the **level** that their lifetime XP covers, with its title. Levels covered by XP earned before the change give no coins. Levels reached later give the normal reward.
-4. Earned mastery awards stay, with title and frame.
-5. The next new tier is the one after the player's highest award, measured from the new anchor.
+1. Publish a new level table. Levels 1 to 50 keep their thresholds. Level 51 starts above 75000 XP.
+2. The mastery track does not change: same anchor, tiers, and thresholds.
+3. Players immediately get the **level** that their lifetime XP covers, with its title.
+4. Levels covered by XP earned **before** the expansion pay no level-up coins. The highest level granted this way is stored, so they cannot be paid later either.
+5. Levels reached with XP earned after the expansion pay the normal reward, once.
+6. Mastery tiers and partial progress continue without interruption.
 
-**Example with illustrative values:** level 100 needs 250000 XP. A player has 118000 XP and Mastery IV.
+**Example with illustrative values:** level 100 needs 250000 XP. A player has 118000 XP.
 
 | | Before | After |
 |---|---|---|
 | Lifetime XP | 118000 | 118000 |
-| Level | 50 | Between 51 and 99, from the new table |
-| Mastery | IV | IV, kept |
-| Next mastery tier | V at 125000 XP | V at `250000 + 50000 = 300000` XP |
+| Level | 50 | Between 51 and 99, from the new table, without coins for these levels |
+| Mastery | IV | IV |
+| Progress to Mastery V | 3000 of 10000 | 3000 of 10000 |
+| Next mastery threshold | 125000 | 125000 |
 
-The player sees level progress first and mastery progress again after level 100. Before publishing, the app must explain why the next mastery tier moved. The change never removes anything already earned.
+**Is the same XP counted twice?** No. It is recorded once and never paid again for the past. After the expansion, one XP award can bring the player closer to a new level and to a new tier. These are two different milestones with different rewards (coins for levels, cosmetics for mastery), and each is granted once.
+
+**Effect for new players:** after an expansion they reach mastery at 75000 XP while still climbing to level 100. The interface must then describe mastery as "beyond 75000 XP", not as "after the last level".
+
+An earlier draft moved the anchor to the new maximum level. It was rejected because the next tier would have moved away from existing players.
 
 ## 7. Simulation
 
@@ -161,7 +176,8 @@ Assumptions and method are in [LEVELS_AND_XP.md](./LEVELS_AND_XP.md#5-simulation
 
 1. Highly active players pass the five named tiers in about 37 days after level 50. The titles may feel too quick for the most engaged group.
 2. Casual players reach a new tier about every 15 months after finishing the catalog. New recipes matter more for them than thresholds.
-3. The values stay as proposed. Compare them with real data before the beta, together with OD-17.
+3. The approved values stay unchanged. Compare them with real data before the beta, together with OD-17.
+4. Frequent milestones continue later: a regular player reaches Mastery X on about day 421 and XX on about day 860. Cosmetics for every tenth tier must be planned accordingly.
 
 ## 8. Regional and Country Completion
 
@@ -169,13 +185,14 @@ Assumptions and method are in [LEVELS_AND_XP.md](./LEVELS_AND_XP.md#5-simulation
 
 Achievements refer to a **catalog edition**: a fixed, published list of recipes for a region or country. `IT` edition 1 contains the 400 initial recipes, and each region has an edition with its 20.
 
-| Achievement | Condition |
-|---|---|
-| `ITALIAN_CUISINE_MASTERY` | Pass the lessons of all 400 recipes in `IT` edition 1 |
-| `PERFECT_ITALIAN_CUISINE_MASTERY` | Three stars on all 400 recipes in `IT` edition 1 |
+| Achievement | Condition | Reward, once per user |
+|---|---|---|
+| `ITALIAN_CUISINE_MASTERY` | Pass the lessons of all 400 recipes in `IT` edition 1 | 500 Chef Coins and an exclusive title |
+| `PERFECT_ITALIAN_CUISINE_MASTERY` | Three stars on all 400 recipes in `IT` edition 1 | 500 Chef Coins and an exclusive legendary uniform |
 
 The first code contains the word "mastery" but means **completion**. The second is country mastery in the sense of section 1. The displayed names should make this clear.
 
+- The exclusive title and uniform cannot be bought. A user who reaches both conditions at once receives both rewards.
 - An unlocked starter recipe does **not** count as completed until its lesson is passed.
 - The definitions are templates with a country or region code, so `FR` or a new region needs only data.
 - Conditions use the metrics `EDITION_PASSED` and `EDITION_PERFECT` ([GAMIFICATION.md](./GAMIFICATION.md#31-configurable-conditions)).

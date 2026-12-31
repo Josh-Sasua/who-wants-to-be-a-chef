@@ -15,11 +15,11 @@
 |---|---|---|---|
 | `xp` | Rewards, difficulty multipliers, repetition rates, daily cap | Rewards 0–10000, multipliers 0.5–10, rates 0–100% | [XP](../game/LEVELS_AND_XP.md) |
 | `levels` | Cumulative XP table, titles | Strictly increasing, starts at 0 | [XP](../game/LEVELS_AND_XP.md#4-level-table) |
-| `mastery` | Anchor, tiers, titles, continuation rule | Anchor equals the maximum level; thresholds strictly increasing | [Mastery](../game/MASTERY_SYSTEM.md) |
+| `mastery` | Anchor, tiers, titles, linear step, recurring rewards | Anchor never changes, also when the maximum level changes; thresholds strictly increasing | [Mastery](../game/MASTERY_SYSTEM.md) |
 | `lesson` | Questions per session, pass and star thresholds, help penalty | 5–20 questions; thresholds increasing | [Learning](../game/LEARNING_SYSTEM.md) |
-| `match` | Rounds, questions per round, question timer, turn duration, rewards | 2–10 rounds, 10–120 seconds, extended time up to 3 times, 1–72 hours | [Multiplayer](../game/MULTIPLAYER.md) |
+| `match` | Rounds, questions per round, question timer, turn duration, rewards, daily limits, active matches, forfeit suspension | 2–10 rounds, 10–120 seconds, extended time up to 3 times, 1–72 hours | [Multiplayer](../game/MULTIPLAYER.md) |
 | `rating` | Start value, K-factor, divisions, floor, reset factor | Divisions continuous, no overlap; K 1–100 | [Rating](../game/COMPETITIVE_RATING.md) |
-| `season` | Start, end, rewards | No overlap | [Rating](../game/COMPETITIVE_RATING.md#5-seasons) |
+| `season` | Start, end, grace period, rewards | Active periods do not overlap; grace period at least the longest possible match | [Rating](../game/COMPETITIVE_RATING.md#5-seasons) |
 | `economy` | Coin rewards, prices, daily limits | Never negative | [Economy](../game/VIRTUAL_ECONOMY.md) |
 | `missions` | Definitions, daily and weekly number | Known conditions only | [Gamification](../game/GAMIFICATION.md) |
 | `achievements` | Definitions | Known metrics only | [Gamification](../game/GAMIFICATION.md) |
@@ -55,7 +55,7 @@ An active session keeps the configuration versions it started with. Later change
 | Process | Fixed when | Fixed groups |
 |---|---|---|
 | Lesson session | It starts | `lesson`, `xp`, `economy`, and the recipe difficulty through the recipe version |
-| Match | It becomes active | `match`, `xp`, `economy`, `rating`, and the timer of each player |
+| Match | It becomes active | `match`, `xp`, `economy`, `rating`, the season, and the timer of each player |
 | Mission | It is assigned | Condition and reward |
 | Season | It starts | Divisions, reset, and rewards |
 | Mastery and levels | Not a session: XP is added with the version active at that moment | Awards are permanent |
@@ -80,7 +80,9 @@ An exception can stop or protect a session. It never lowers rewards already gran
 
 Ledger entries store the configuration version, so every past reward can be explained.
 
-**Level table changes:** levels already reached are never lowered. If a new table would give a lower level, the user keeps the current one until the XP reaches the next level.
+**Daily reward limits** use the version active at settlement, because they belong to the day and not to the match.
+
+**Level table changes:** levels already reached are never lowered, and the mastery track is not affected. If a new table would give a lower level, the user keeps the current one until the XP reaches the next level.
 
 ## 5. Feature Flags
 

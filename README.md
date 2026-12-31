@@ -1,7 +1,7 @@
 # Who Wants to Be a Chef?
 
 - **Project Identifier:** `who-wants-to-be-a-chef`
-- **Current Phase:** Phase 0 — Foundation & Persistent Documentation (`CHEF-001` to `CHEF-003` done, `CHEF-004` in review; no application code implemented yet)
+- **Current Phase:** Phase 0 — Foundation & Persistent Documentation (on `develop`: `CHEF-001` to `CHEF-004` done, `CHEF-005` Database Design next; no application code implemented yet)
 
 **Who Wants to Be a Chef?** is a mobile-first gamified cooking education application and interactive recipe book targeting **Android** (primary), **Web** (secondary), and **iOS** (future). Users learn culinary fundamentals through interactive quizzes, guided step-by-step recipes, structured regional progression, and asynchronous 1v1 competition.
 
@@ -57,7 +57,7 @@ who-wants-to-be-a-chef/
 - [Project Status](./docs/PROJECT_STATUS.md) — Concise, factual snapshot of implemented vs. planned work.
 - [Session Handoff](./docs/SESSION_HANDOFF.md) — Current ticket, verified state, blockers, and next action.
 - [Architecture Decision Records](./docs/DECISIONS.md) — Numbered technical and environment decisions (`ADR-001`+).
-- [Roadmap](./docs/ROADMAP.md) & [Backlog](./docs/BACKLOG.md) — Phased delivery plan and tickets `CHEF-001` through `CHEF-052`.
+- [Roadmap](./docs/ROADMAP.md) & [Backlog](./docs/BACKLOG.md) — Phased delivery plan and tickets `CHEF-001` through `CHEF-053`.
 - [Changelog](./docs/CHANGELOG.md) — Chronological record of meaningful repository changes.
 
 ### Product & Domain Specifications

@@ -13,7 +13,7 @@
 
 Idempotency records are kept for 7 days **(proposed)**. Unique source keys in the ledgers protect rewards permanently, even after that.
 
-**Lock order**, to avoid deadlocks: session or match, then player progress, wallet, and rating. When two users are involved, use ascending `userId`.
+**Lock order**, to avoid deadlocks: session or match, then season (shared), rating, daily reward counters, player progress, and wallet. When two users are involved, use ascending `userId`.
 
 ## 2. Complete a Lesson
 
@@ -104,7 +104,7 @@ Responses that depend on the user are never stored in shared caches.
 | Outbox dispatch | Deliver pending events |
 | Session cleanup | Abandon inactive lessons and cooking sessions |
 | Guest retention | Warn and delete inactive guests |
-| Season change | Snapshot, rewards, reset |
+| Season change | Open the next season, close the old one after the grace period, snapshot, rewards ([rules](../game/COMPETITIVE_RATING.md#53-transition)) |
 | Configuration activation | Apply scheduled versions |
 
 Jobs run inside the application and are safe to run twice. With more than one instance, they need a database lock. Free hosting that suspends idle applications can delay them, so expiration is also checked whenever a match is read.

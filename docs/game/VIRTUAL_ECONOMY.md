@@ -7,14 +7,15 @@
 | Source | Coins | Frequency |
 |---|---|---|
 | Lesson completion | 10 | First pass of each recipe |
-| Perfect lesson | 20 | First perfect of each recipe (OD-30) |
+| Perfect lesson | 20 | First perfect of each recipe |
 | Daily mission | 25 | Three per day |
 | All daily missions | 50 | Once per day |
 | Weekly mission | 150 | Two per week |
-| Multiplayer victory | 15 | Ranked and casual; friendly limited; up to 5 per day (proposed, OD-31) |
+| Multiplayer victory | 15 | At most 5 paid victories per day across ranked, casual, and friendly. Friendly pays only for the first 3 matches |
 | Region completion | 500 | Once per region |
 | Level up | 100 | Once per level, 49 in total |
 | Achievement | 50–500 | Once each |
+| Italian cuisine achievements | 500 each | Once each, with an exclusive title or legendary uniform ([MASTERY_SYSTEM.md](./MASTERY_SYSTEM.md#8-regional-and-country-completion)) |
 | Streak milestones | See [GAMIFICATION.md](./GAMIFICATION.md#13-milestones) | Once each |
 
 ## 2. Prices
@@ -39,6 +40,8 @@
 | `CosmeticItem` | Catalog item with slot, rarity, price, and availability. Unavailable items stay owned |
 | `InventoryItem` | Unique per `(userId, itemId)`, with the acquisition source |
 | `Loadout` | One owned item per slot: hat, uniform, accessory, frame, background, title. Emotes use a separate list |
+
+Guests have the same wallet, inventory, and loadout as registered users and can spend their coins. Registration keeps the account, so nothing is copied or lost ([USER_PROFILES.md](../product/USER_PROFILES.md#4-registration-of-a-guest)).
 
 **Invariants**
 
@@ -95,7 +98,9 @@ If nothing was spent, each profile could buy **one** of these rows:
 | Complete sets of the seven listed items (5550) | 1.3 | 6.7 | 11.3 |
 | Streak freezes (200) | 35 | 186 | 314 |
 
-One-time sources over a full career: 4900 from levels, 10000 from regions, up to 12000 from lessons, 1200 from streaks, and roughly 20000 from achievements with the proposed distribution. Mastery tiers give no coins (proposed).
+One-time sources over a full career: 4900 from levels, 10000 from regions, up to 12000 from lessons, 1200 from streaks, and roughly 20000 from achievements with the proposed distribution. The two Italian cuisine achievements add 1000, included in the achievements. Mastery tiers give no coins.
+
+**Effect of the match limits:** none on these tables. The most active profile wins about two matches a day. The maximum from matches is 75 coins a day.
 
 ## 6. Findings
 
@@ -109,9 +114,9 @@ One-time sources over a full career: 4900 from levels, 10000 from regions, up to
 | Scenario | Protection | Remaining risk |
 |---|---|---|
 | Repeating lessons | Coins only for first pass and first perfect | None known |
-| Winning against a second account | Daily victory limit, repeated-opponent limit | Casual mode needs monitoring |
+| Winning against a second account | 5 paid victories a day, 200 casual XP a day, 3 friendly matches, repeated-opponent limit in ranked | At most 75 coins and 200 casual XP a day. Monitor it |
 | Restarting streaks | Milestones paid once | None known |
-| Many guest accounts | Coins cannot be transferred or merged | None known |
+| Many guest accounts | Coins and items cannot be transferred or merged; guests cannot play for match rewards | None known |
 | Changing timezone for more missions | One change every 7 days | One extra mission set per change |
 | Republished recipes | Reward keys use the stable recipe | None known |
 

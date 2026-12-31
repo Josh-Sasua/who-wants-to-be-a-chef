@@ -131,11 +131,12 @@ erDiagram
     ROUND ||--|{ ROUND_QUESTION : "three each"
     QUESTION_VERSION ||..o{ ROUND_QUESTION : "pinned in"
     ROUND_QUESTION ||--o{ MATCH_ANSWER : "answered by"
-    USER_ACCOUNT ||..o| PLAYER_RATING : has
-    PLAYER_RATING ||--o{ RATING_CHANGE : "history of"
+    SEASON ||..o{ MATCH : "fixed at start"
+    USER_ACCOUNT ||..o{ SEASON_RATING : "one per season"
+    SEASON ||--o{ SEASON_RATING : contains
+    SEASON_RATING ||--o{ RATING_CHANGE : "history of"
     MATCH ||..o{ RATING_CHANGE : "settled as"
-    SEASON ||--o{ SEASON_RESULT : closes
-    SEASON ||..o{ LEADERBOARD_SNAPSHOT : "frozen in"
+    SEASON ||..o| LEADERBOARD_SNAPSHOT : "frozen in"
 ```
 
 ## 7. Economy and Gamification
@@ -201,6 +202,9 @@ erDiagram
 | Question and recipe link | `(question version, recipe version)` |
 | Starter recipe | One per region |
 | Rating change | `(match, user)` |
+| Season rating | `(user, season)` |
+| Season snapshot and reward | `(season)` and `(season, user)` |
+| Daily reward counter | `(user, local date, limit type)` |
 | XP and coin entries | `(user, source key)` |
 | Streak day | `(user, local date)` |
 | Inventory | `(user, item)` |

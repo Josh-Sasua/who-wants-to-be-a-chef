@@ -8,7 +8,7 @@
 
 Identifiers are permanent: do not reuse or renumber them. Add new requirements at the end of their group. When a ticket is completed, link the real tests here.
 
-**Total: 177 requirements** in 30 groups: 166 confirmed, 4 proposed, 7 future.
+**Total: 197 requirements** in 31 groups: 182 confirmed, 2 proposed, 13 future.
 
 Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `CHEF-039`, `CHEF-040`, `CHEF-044`, `CHEF-045`, `CHEF-050`. They deliver integration, quality, or release work and are described in [BACKLOG.md](./BACKLOG.md).
 
@@ -108,6 +108,7 @@ Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `C
 | XP-09 | Record bonus paid once per score | Confirmed | `progression` | [LEVELS_AND_XP.md](./game/LEVELS_AND_XP.md) | `CHEF-014` | A score already rewarded pays nothing | Unit |
 | XP-10 | First-completion rewards once per recipe, across versions | Confirmed | `progression` | [LEVELS_AND_XP.md](./game/LEVELS_AND_XP.md) | `CHEF-014` | A new version pays nothing again | Integration |
 | XP-11 | Daily cap does not limit first-time rewards | Confirmed | `progression` | [LEVELS_AND_XP.md](./game/LEVELS_AND_XP.md) | `CHEF-014` | A first pass after repetitions pays in full | Unit |
+| XP-12 | Perfect bonus once per user and stable recipe | Confirmed | `progression` | [LEVELS_AND_XP.md](./game/LEVELS_AND_XP.md) | `CHEF-014` | New versions and translations pay nothing again | Integration |
 
 ## STREAK — Streaks
 
@@ -147,7 +148,11 @@ Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `C
 | MULTI-10 | Extended time outside ranked mode | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | Ranked always uses 20 seconds | Integration |
 | MULTI-11 | Rewards in ranked and casual, limited in friendly | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | Limits hold with repeated matches | Integration |
 | MULTI-12 | Ranked questions on locked recipes reveal no procedure | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | No restricted text in responses | API security |
-| MULTI-13 | Draw reward, training rewards, and daily limits | Proposed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | Values come from configuration | Unit |
+| MULTI-13 | Match rewards: victory, draw, defeat, forfeit, training | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | Every case in the reward table passes | Unit |
+| MULTI-14 | At most 5 paid victories a day across modes | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | The sixth victory pays XP but no coins | Concurrency |
+| MULTI-15 | At most 3 paid friendly matches a day | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | The fourth pays nothing and can still be played | Integration |
+| MULTI-16 | At most 200 XP a day from casual matches | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | The last reward is reduced to the remaining amount | Unit |
+| MULTI-17 | At most 10 active matches | Confirmed | `multiplayer` | [MULTIPLAYER.md](./game/MULTIPLAYER.md) | `CHEF-017` | An eleventh cannot start | Concurrency |
 
 ## ELO — Competitive Rating
 
@@ -159,7 +164,12 @@ Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `C
 | ELO-04 | Seasonal cosmetic rewards | Confirmed | `leaderboard` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | Based on the snapshot | Integration |
 | ELO-05 | Settlement happens once | Confirmed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | Repeated settlement changes nothing | Concurrency |
 | ELO-06 | K-factor 32, floor 0, reset halfway toward 1000 | Confirmed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | Documented examples pass; values come from configuration | Unit |
-| ELO-07 | Abandonment block and placement display | Proposed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | Values come from configuration | Unit |
+| ELO-07 | 24-hour suspension after three ranked forfeits in 7 days | Confirmed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | Other modes and active matches stay available | Unit |
+| ELO-08 | At most 3 ranked matches per opponent within 24 hours | Confirmed | `multiplayer` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | A fourth pairing is not created | Integration |
+| ELO-09 | Matches belong to the season in which they start | Confirmed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | The stored season never changes | Integration |
+| ELO-10 | Grace period of up to 7 days, then final snapshot and rewards | Confirmed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | Snapshot and rewards are created once | Integration |
+| ELO-11 | Late results never change a newer season | Confirmed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | The documented example passes with concurrent settlements | Concurrency |
+| ELO-12 | Placement display for the first 10 matches | Proposed | `rating` | [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md) | `CHEF-046` | The calculation does not change | Component |
 
 ## RANK — Leaderboards
 
@@ -191,6 +201,7 @@ Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `C
 | ECON-06 | Corrections and refunds are audited | Confirmed | `economy` | [VIRTUAL_ECONOMY.md](./game/VIRTUAL_ECONOMY.md) | `CHEF-029` | Compensating entry and audit record | Integration |
 | ECON-07 | Streak freeze for 200 coins, two at most | Confirmed | `economy` | [VIRTUAL_ECONOMY.md](./game/VIRTUAL_ECONOMY.md) | `CHEF-030` | A third freeze cannot be bought | Integration |
 | ECON-08 | Coin creation measured in the alpha | Confirmed | `economy` | [VIRTUAL_ECONOMY.md](./game/VIRTUAL_ECONOMY.md) | `CHEF-037` | Weekly report by source is available | Integration |
+| ECON-09 | Guests spend coins and keep wallet, items, and loadout | Confirmed | `economy` | [VIRTUAL_ECONOMY.md](./game/VIRTUAL_ECONOMY.md) | `CHEF-030` | Registration changes none of them | Integration |
 
 ## COOK — Guided Cooking
 
@@ -326,8 +337,10 @@ Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `C
 | MASTERY-03 | No competitive advantage | Confirmed | `progression` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Mastery is not used in matches, XP, or rating | Design review |
 | MASTERY-04 | New tiers by configuration only | Confirmed | `configuration` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | A sixth named tier works without code changes | Integration |
 | MASTERY-05 | XP and rewards never counted twice | Confirmed | `progression` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Tiers are paid once, also with concurrent awards | Concurrency |
-| MASTERY-06 | Later expansion of levels keeps awards and history | Confirmed | `progression` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Simulated expansion to 100 passes | Integration |
-| MASTERY-07 | Thresholds, titles, continuation, and rewards | Proposed | `configuration` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Values come from configuration | Unit |
+| MASTERY-06 | Level expansion keeps tiers, partial progress, and the next threshold | Confirmed | `progression` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Simulated expansion to 100 passes | Integration |
+| MASTERY-07 | Cumulative thresholds, then 10000 XP per tier without a maximum | Confirmed | `configuration` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Documented tiers pass; values come from configuration | Unit |
+| MASTERY-08 | Titles and frames for I to V, numbered badge from VI | Confirmed | `economy` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | Each reward is granted once | Integration |
+| MASTERY-09 | Exclusive cosmetic every 10 tiers | Confirmed | `economy` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-051` | A missing item is delivered later, once | Integration |
 
 ## EDITION — Regional and Country Completion
 
@@ -338,3 +351,15 @@ Tickets that support requirements but do not own one: `CHEF-022`, `CHEF-023`, `C
 | EDITION-03 | New recipes never revoke achievements | Confirmed | `learning` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-052` | Award and date stay after an addition | Integration |
 | EDITION-04 | Ownership, completion, and mastery percentages are separate | Confirmed | `learning` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-052` | All three values are returned | Integration |
 | EDITION-05 | Other countries and regions by data only | Confirmed | `catalog` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-052` | A test country works without code changes | Integration |
+| EDITION-06 | Italian achievements pay 500 coins and an exclusive cosmetic | Confirmed | `gamification` | [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md) | `CHEF-052` | Both rewards are granted once | Integration |
+
+## RETAIN — Post-Catalog Activities
+
+| ID | Requirement | Status | Module | Specification | Ticket | Acceptance criteria | Future test |
+|---|---|---|---|---|---|---|---|
+| RETAIN-01 | Weekly review challenges | Future | `gamification` | [ROADMAP.md](./ROADMAP.md) | `CHEF-053` | Uses recipes the user already passed | Design review |
+| RETAIN-02 | Themed quizzes | Future | `quiz` | [ROADMAP.md](./ROADMAP.md) | `CHEF-053` | Built from existing questions | Design review |
+| RETAIN-03 | Gastronomic events | Future | `gamification` | [ROADMAP.md](./ROADMAP.md) | `CHEF-053` | Start and end by configuration | Design review |
+| RETAIN-04 | Seasonal cooking events | Future | `gamification` | [ROADMAP.md](./ROADMAP.md) | `CHEF-053` | Start and end by configuration | Design review |
+| RETAIN-05 | Advanced mastery challenges | Future | `gamification` | [ROADMAP.md](./ROADMAP.md) | `CHEF-053` | No competitive advantage | Design review |
+| RETAIN-06 | Periodic catalog expansions | Future | `catalog` | [ROADMAP.md](./ROADMAP.md) | `CHEF-053` | New editions never revoke achievements | Design review |

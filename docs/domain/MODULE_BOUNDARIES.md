@@ -160,9 +160,9 @@ Scope: **MVP** means required by the initial production release. The delivery st
 
 ### rating (MVP)
 - **Purpose:** competitive skill.
-- **Responsibilities:** Elo, divisions, seasons, resets.
-- **Owned data:** ratings, changes, seasons, results.
-- **Aggregates:** `PlayerRating`, `Season`.
+- **Responsibilities:** Elo, divisions, seasons with grace period, opening ratings, forfeit suspensions.
+- **Owned data:** ratings per season, changes, seasons, suspensions.
+- **Aggregates:** `SeasonRating`, `Season`, `RankedSuspension`.
 - **Public interface:** `RatingFacade.settle(matchResult)`, `.ratingOf(user)`.
 - **External dependencies:** none.
 - **Authorization:** public rating, subject to privacy; only `multiplayer` can settle.

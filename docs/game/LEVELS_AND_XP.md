@@ -34,7 +34,7 @@ XP is never lost and is independent of the [competitive rating](./COMPETITIVE_RA
 | Multiplayer victory | 25 |
 | Completed multiplayer defeat | 10 |
 
-Multiplayer draw: **(proposed, OD-31)** 15 XP.
+A multiplayer draw gives 15 XP. A forfeiting player and training matches give none. Daily limits are in [MULTIPLAYER.md](./MULTIPLAYER.md#8-settlement).
 
 | Difficulty | Beginner | Easy | Intermediate | Advanced | Expert | Master |
 |---|---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Use exact decimal arithmetic. Sum each ledger line (first answers, recovery, com
 |---|---|---|
 | Question XP | Every session, at the repetition rate | `lesson-session:{id}` |
 | Completion bonus | Once per user and recipe | `lesson-first-pass:{user}:{recipe}` |
-| Perfect bonus | Once per user and recipe (interpretation of OD-24, see OD-30) | `lesson-perfect:{user}:{recipe}` |
+| Perfect bonus | Once per user and recipe | `lesson-perfect:{user}:{recipe}` |
 | Record bonus | 5 XP x difficulty per correct answer above the best score already rewarded, never on the first attempt | `lesson-record:{user}:{recipe}:{score}` |
 | New skill | Once per user and skill, at rank `BASIC` | `skill:{user}:{skill}` |
 | Region | Once per user and region | `region:{user}:{region}` |
@@ -78,7 +78,7 @@ Use exact decimal arithmetic. Sum each ledger line (first answers, recovery, com
 
 The record bonus is bounded: across all sessions a recipe can pay for at most ten additional correct answers. It is not reduced by the repetition rate.
 
-These keys use the stable recipe identifier. A new content version therefore never pays a first completion, perfect, or record bonus again.
+These keys use the stable recipe identifier. A new content version or translation therefore never pays a first completion, perfect, or record bonus again.
 
 ### 3.4 Worked example
 
@@ -171,6 +171,8 @@ In-memory model of the approved rules, average of 60 random runs per profile. Th
 
 The first version of this simulation gave 708, 215, and 77 days for level 50. The new model adds reviews that fix mistakes, with record and perfect bonuses, so progress is slightly faster. The rewards did not change.
 
+The daily match limits do not change these results: the most active profile wins about two matches a day and earns about 70 XP from them, below the limits of 5 paid victories and 200 casual XP.
+
 ### Where the XP comes from until level 50
 
 | Profile | Lessons | Reviews | Perfect and record bonuses | Missions | Matches | Regions | Skills |
@@ -216,7 +218,9 @@ Mastery tiers and dates are in [MASTERY_SYSTEM.md](./MASTERY_SYSTEM.md#7-simulat
 | Lower the score and beat it again | No bonus: only scores above the best already rewarded pay |
 | Repeat one lesson to raise a skill | No credit: lessons are counted once |
 | Wait for a new recipe version | No first-completion reward |
-| Arrange matches between two accounts | Limited in friendly mode. **Casual victories have no XP limit yet**: see OD-31 |
+| Arrange casual matches between two accounts | At most 200 XP a day, which is 8 victories. Together with reviews (200) and daily missions (150), that is 550 XP a day |
+| Arrange friendly matches | At most 3 paid matches, or 75 XP a day |
+| Arrange ranked matches | At most 3 against the same opponent in 24 hours, and friends cannot choose each other |
 
 ## 7. Balancing Risks
 
@@ -224,4 +228,5 @@ Mastery tiers and dates are in [MASTERY_SYSTEM.md](./MASTERY_SYSTEM.md#7-simulat
 2. **Missions are the second source** of XP for regular players, after lessons.
 3. **Fewer recipes at launch slow progress.** Level gates must match the published catalog.
 4. **Order matters.** Prerequisites must stop beginners from starting with Master recipes, which pay three times as much.
-5. **After the catalog, casual players almost stop.** New recipes are the main remedy.
+5. **After the catalog, casual players almost stop.** New recipes and the post-MVP activities in [ROADMAP.md](../ROADMAP.md#6-post-mvp) are the main remedies.
+6. **Ranked matches have no daily XP limit.** They are limited by opponents and turn length. Monitor them in the beta.

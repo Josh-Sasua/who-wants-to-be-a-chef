@@ -1,8 +1,8 @@
 # System Architecture
 
-**Implementation Status:** Blueprint from `CHEF-002`, extended with the domain model of `CHEF-004` (in review). No runtime services are implemented yet.
+**Implementation Status:** Blueprint from `CHEF-002`, extended with the domain model of `CHEF-004`. No runtime services are implemented yet.
 
-Related decisions: [DECISIONS.md](./DECISIONS.md) (`ADR-001` through `ADR-021`).
+Related decisions: [DECISIONS.md](./DECISIONS.md) (`ADR-001` through `ADR-022`).
 
 ---
 

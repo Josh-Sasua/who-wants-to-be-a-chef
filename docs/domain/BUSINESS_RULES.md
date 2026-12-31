@@ -70,7 +70,7 @@ Status column: **C** confirmed, **P** proposed.
 | ID | Rule | Status | Details |
 |---|---|---|---|
 | BR-37 | XP earned at the maximum level is never discarded and counts toward mastery | C | [Mastery](../game/MASTERY_SYSTEM.md) |
-| BR-38 | The same XP is never rewarded twice by levels and mastery | C | [Mastery](../game/MASTERY_SYSTEM.md#6-changes-over-time) |
+| BR-38 | XP is recorded once, and each level or mastery milestone is paid once. Levels added later pay nothing for past XP | C | [Mastery](../game/MASTERY_SYSTEM.md#6-changes-over-time) |
 | BR-39 | Mastery gives no competitive advantage and needs no reset | C | [Mastery](../game/MASTERY_SYSTEM.md#2-global-mastery-principles) |
 | BR-40 | New recipes never revoke a regional or country achievement | C | [Mastery](../game/MASTERY_SYSTEM.md#8-regional-and-country-completion) |
 | BR-41 | A lesson gives at most one credit per skill and user, across versions and languages | C | [Learning](../game/LEARNING_SYSTEM.md#lesson-identity-and-skill-credit) |
@@ -79,3 +79,11 @@ Status column: **C** confirmed, **P** proposed.
 | BR-44 | With an AI budget of zero, no paid request runs | C | [Assistant](../AI_ASSISTANT.md#6-quotas-and-budgets) |
 | BR-45 | Only `SUPER_ADMIN` can approve their own content, with a reason and an audit entry | C | [Permissions](../admin/ROLE_PERMISSION_MATRIX.md#5-resource-rules) |
 | BR-46 | Guest progress is never merged automatically into an existing account | C | [Profiles](../product/USER_PROFILES.md) |
+| BR-47 | A standard level expansion never moves a player's next mastery threshold or partial progress | C | [Mastery](../game/MASTERY_SYSTEM.md#expanding-levels-from-50-to-100) |
+| BR-48 | The perfect lesson bonus is paid once per user and stable recipe | C | [XP](../game/LEVELS_AND_XP.md#33-one-time-and-repeatable-rewards) |
+| BR-49 | Guests can earn and spend coins; wallet, items, and loadout survive registration | C | [Economy](../game/VIRTUAL_ECONOMY.md#3-model) |
+| BR-50 | Daily match limits: 5 paid victories, 3 paid friendly matches, 200 casual XP. They never stop play | C | [Multiplayer](../game/MULTIPLAYER.md#applying-the-limits) |
+| BR-51 | At most 10 active matches, and 3 ranked matches against the same opponent within 24 hours | C | [Multiplayer](../game/MULTIPLAYER.md#7-matchmaking) |
+| BR-52 | Three ranked forfeits within 7 days suspend ranked matchmaking for 24 hours | C | [Rating](../game/COMPETITIVE_RATING.md#4-abandonment) |
+| BR-53 | A ranked match belongs to the season in which it starts | C | [Rating](../game/COMPETITIVE_RATING.md#5-seasons) |
+| BR-54 | A late result never changes the rating of a newer season | C | [Rating](../game/COMPETITIVE_RATING.md#53-transition) |

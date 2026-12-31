@@ -38,7 +38,7 @@ Common fields: `eventId`, `type`, `version`, `occurredAt`, `aggregateId`, `userI
 | `MasteryTierReached` | `progression` | tier, track version | `gamification` |
 | `MatchSettled` | `multiplayer` | match, mode, result per player | `gamification` |
 | `RatingChanged` | `rating` | season, before, after | `leaderboard`, `gamification` |
-| `SeasonClosed` | `rating` | season | `leaderboard` |
+| `SeasonClosed` | `rating` | season, after the last late result | `leaderboard`: snapshot, then rewards |
 | `RecipeCooked` | `kitchen` | recipe | `gamification` |
 | `ContentPublished` | `content` | type, content, version | None in the MVP; used later for cache refresh |
 | `ContentWithdrawn` | `content` | type, content, reason | None in the MVP; active matches are voided by a scheduled check in `multiplayer` |

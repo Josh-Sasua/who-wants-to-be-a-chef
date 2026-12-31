@@ -24,6 +24,7 @@ Use these terms in code, APIs, and documentation. One concept has one name.
 | **Freeze** | Stored item that protects a streak for one missed day | |
 | **General question** | Question without a recipe | Recipe question |
 | **Global mastery** | Tiers after level 50 | Mastered recipe, regional mastery |
+| **Grace period** | Up to 7 days in which matches of an ended season can finish | Active season |
 | **Ledger entry** | Immutable change of XP, coins, or rating | |
 | **Lesson** | Learning unit of one recipe | Recipe |
 | **Lesson session** | One run through a lesson | |
@@ -37,6 +38,7 @@ Use these terms in code, APIs, and documentation. One concept has one name.
 | **Recovery** | Final lesson phase that revisits mistakes | Review: a new session of a passed lesson |
 | **Rating** | Elo value from ranked matches | XP |
 | **Round** | Three questions of one category in a match | Turn: everything a player does before the opponent acts |
+| **Season rating** | Rating of a user in one season | Lifetime peak rating |
 | **Settlement** | Single, atomic assignment of results and rewards | |
 | **Skill credit** | One distinct lesson counted for a skill | Lesson session |
 | **Skill rank** | Permanent step in a skill: Basic, Intermediate, Advanced | Skill accuracy: recent performance |

@@ -43,7 +43,7 @@ Every response includes the user's own entry, even outside the top 100, with ran
 
 ## 6. Snapshots
 
-At season end an immutable snapshot stores rank, value, and division for rewards. If an account is later excluded for cheating, the snapshot keeps an audited correction, and rewards already given to others do not change. Deleted accounts are anonymized.
+When a season is `CLOSED`, at the latest 7 days after its end, one immutable snapshot stores rank, value, and division for rewards. During the grace period, the old leaderboard shows provisional results and the new one is already active ([COMPETITIVE_RATING.md](./COMPETITIVE_RATING.md#5-seasons)). If an account is later excluded for cheating, the snapshot keeps an audited correction, and rewards already given to others do not change. Deleted accounts are anonymized.
 
 ## 7. Implementation Notes
 

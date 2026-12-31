@@ -66,6 +66,7 @@ A desktop Backoffice for content, users, configuration, imports, moderation, and
 | Community | User recipes, ratings, comments, with moderation | `CHEF-043` |
 | Premium | More AI, offline recipe book, meal planning, intelligent shopping lists, extra cosmetics and statistics. Price assumptions: 2.99 EUR a month, 24.99 EUR a year. No payments in the MVP | `CHEF-042` |
 | Offline recipe book | Recipes without a connection | `CHEF-050` |
+| After the catalog | Weekly review challenges, themed quizzes, gastronomic and seasonal events, advanced mastery challenges, catalog expansions | `CHEF-053` |
 | Other | iOS, social login, voice, photograph analysis, more countries and languages | Not scheduled |
 
 Learning content, quizzes, multiplayer, rankings, progression, static assistance, and the basic shopping list always stay free.

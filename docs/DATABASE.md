@@ -1,6 +1,6 @@
 # Database Architecture & Standards
 
-**Implementation Status:** Engineering standards defined in `CHEF-002`; conceptual model from `CHEF-004` (in review). Logical/physical table refinement is scheduled for `CHEF-005`, and executable Flyway SQL migrations start in `CHEF-006`+. **No SQL migrations exist yet.**
+**Implementation Status:** Engineering standards defined in `CHEF-002`; conceptual model from `CHEF-004`. Logical/physical table refinement is scheduled for `CHEF-005`, and executable Flyway SQL migrations start in `CHEF-006`+. **No SQL migrations exist yet.**
 
 ---
 
@@ -70,4 +70,6 @@ The conceptual model is split by area in [ENTITY_RELATIONSHIPS.md](./domain/ENTI
 6. Do not create a mandatory foreign key from questions to recipes. Links are separate records, and recipe links point to a recipe version (`ADR-021`).
 7. Store the configuration versions used by each lesson session and match.
 8. Calculate mastery from the XP total and store only awards (`ADR-019`). Store editions as fixed lists of recipe identifiers (`ADR-020`).
-9. Table names in this document are examples until the design is approved.
+9. Store one rating row per user and season, with opening, current, and cutoff values ([COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md#51-one-rating-per-season)). The season is a fixed attribute of a ranked match.
+10. Store daily reward counters with a unique key per user, local date, and limit type.
+11. Table names in this document are examples until the design is approved.

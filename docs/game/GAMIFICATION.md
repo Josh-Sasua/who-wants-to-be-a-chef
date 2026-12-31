@@ -89,7 +89,7 @@ An achievement is data. Code knows only a small set of metrics and operators, so
 - **Filters:** region, category, difficulty, skill, match mode.
 - Free text formulas and scripts are not supported.
 
-The two achievements for the whole Italian catalog, `ITALIAN_CUISINE_MASTERY` and `PERFECT_ITALIAN_CUISINE_MASTERY`, are defined in [MASTERY_SYSTEM.md](./MASTERY_SYSTEM.md#8-regional-and-country-completion).
+The two achievements for the whole Italian catalog, `ITALIAN_CUISINE_MASTERY` and `PERFECT_ITALIAN_CUISINE_MASTERY`, pay 500 coins each plus an exclusive cosmetic. They are defined in [MASTERY_SYSTEM.md](./MASTERY_SYSTEM.md#8-regional-and-country-completion).
 
 ### 3.2 Evaluation
 

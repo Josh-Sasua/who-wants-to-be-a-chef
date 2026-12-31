@@ -7,6 +7,8 @@
 
 ## Summary Board
 
+Statuses describe the `develop` branch. On a feature branch, a ticket marked `DONE` is complete only after its merge into `develop`.
+
 **Stage** is when a ticket must be ready. Stages are defined in [ROADMAP.md](./ROADMAP.md). Everything except "Post-MVP" is part of the initial production release.
 
 | ID | Title | Priority | Status | Stage | Depends On |
@@ -14,8 +16,8 @@
 | `CHEF-001` | Development Environment Assessment | P0 | `DONE` | Foundation | — |
 | `CHEF-002` | Project Foundation and Documentation | P0 | `DONE` | Foundation | `CHEF-001` |
 | `CHEF-003` | Git Repository Initialization | P0 | `DONE` | Foundation | `CHEF-002` |
-| `CHEF-004` | Architecture and Domain Modeling | P0 | `IN_REVIEW` | Foundation | `CHEF-002`, `CHEF-003` |
-| `CHEF-005` | Database Design | P0 | `BACKLOG` | Foundation | `CHEF-004` |
+| `CHEF-004` | Architecture and Domain Modeling | P0 | `DONE` | Foundation | `CHEF-002`, `CHEF-003` |
+| `CHEF-005` | Database Design | P0 | `READY` | Foundation | `CHEF-004` |
 | `CHEF-006` | Backend Bootstrap | P0 | `BACKLOG` | Foundation | `CHEF-004`, `CHEF-005` |
 | `CHEF-007` | Frontend Bootstrap | P0 | `BACKLOG` | Foundation | `CHEF-004` |
 | `CHEF-008` | Local Infrastructure | P0 | `BACKLOG` | Foundation | `CHEF-005`, `CHEF-006` |
@@ -63,6 +65,7 @@
 | `CHEF-050` | Offline Recipe Book | P2 | `BACKLOG` | Post-MVP | `CHEF-011`, `CHEF-042` |
 | `CHEF-051` | Global Mastery | P1 | `BACKLOG` | Public beta | `CHEF-014`, `CHEF-030`, `CHEF-035` |
 | `CHEF-052` | Catalog Editions and Completion Achievements | P1 | `BACKLOG` | Public beta | `CHEF-015`, `CHEF-026` |
+| `CHEF-053` | Post-Catalog Activities | P2 | `BACKLOG` | Post-MVP | `CHEF-015`, `CHEF-047`, `CHEF-051`, `CHEF-052` |
 
 External prerequisites: owner reference photographs for `CHEF-019`, and Android Studio for `CHEF-021`.
 
@@ -77,7 +80,7 @@ Ticket numbers are identifiers, not an order. This sequence respects every depen
 3. **Internal alpha:** `CHEF-025` → `CHEF-010` → `CHEF-021` → `CHEF-022` → `CHEF-024` → `CHEF-028` → `CHEF-026` → `CHEF-029` → `CHEF-015` → `CHEF-033` → `CHEF-047` → `CHEF-048`
 4. **Public beta:** `CHEF-041` → `CHEF-038` → `CHEF-018` → `CHEF-019` → `CHEF-027` → `CHEF-020` → `CHEF-030` → `CHEF-031` → `CHEF-032` → `CHEF-036` → `CHEF-034` → `CHEF-039` → `CHEF-040` → `CHEF-046` → `CHEF-016` → `CHEF-017` → `CHEF-049` → `CHEF-051` → `CHEF-052` → `CHEF-037`
 5. **Production:** `CHEF-023`
-6. **Post-MVP:** `CHEF-042` → `CHEF-043` → `CHEF-050`
+6. **Post-MVP:** `CHEF-053` → `CHEF-042` → `CHEF-043` → `CHEF-050`
 
 Some tickets are delivered in steps:
 
@@ -117,12 +120,12 @@ A ticket is `DONE` only when all its steps are complete.
 - **Preliminary Acceptance Criteria:** Initialize local Git repository in `who-wants-to-be-a-chef`; configure **repository-local** `user.name` and `user.email` without modifying global Git config; verify `.gitignore`/`.gitattributes` rules; create clean initial commit (and remote binding only if explicitly requested by owner).
 
 ### `CHEF-004` — Architecture and Domain Modeling
-- **Status:** `IN_REVIEW` | **Priority:** `P0` | **Dependencies:** `CHEF-002`, `CHEF-003`
+- **Status:** `DONE` | **Priority:** `P0` | **Dependencies:** `CHEF-002`, `CHEF-003`
 - **Preliminary Acceptance Criteria:** Finalize bounded-context interfaces, domain aggregates, XP/mastery progression formulas, competitive rating math, streak timezone policy, and polymorphic quiz question contracts; record updates in `ARCHITECTURE.md`, `GAME_MECHANICS.md`, and `DECISIONS.md`.
 
 ### `CHEF-005` — Database Design
-- **Status:** `BACKLOG` | **Priority:** `P0` | **Dependencies:** `CHEF-004`
-- **Preliminary Acceptance Criteria:** Produce complete logical/physical relational table specifications, constraints, `*_translations` tables, recipe/question versioning columns, nutrition/allergen provenance columns, and index definitions in `DATABASE.md` and `database/`. Questions have no mandatory recipe key; recipe versions, question links, configuration snapshots, skill credits, mastery awards, and catalog editions are covered.
+- **Status:** `READY` | **Priority:** `P0` | **Dependencies:** `CHEF-004`
+- **Preliminary Acceptance Criteria:** Produce complete logical/physical relational table specifications, constraints, `*_translations` tables, recipe/question versioning columns, nutrition/allergen provenance columns, and index definitions in `DATABASE.md` and `database/`. Questions have no mandatory recipe key; recipe versions, question links, configuration snapshots, skill credits, mastery awards, and catalog editions are covered. Season ratings and daily reward counters are covered.
 
 ### `CHEF-006` — Backend Bootstrap
 - **Status:** `BACKLOG` | **Priority:** `P0` | **Dependencies:** `CHEF-004`, `CHEF-005`
@@ -170,7 +173,7 @@ A ticket is `DONE` only when all its steps are complete.
 
 ### `CHEF-017` — Asynchronous Multiplayer
 - **Status:** `BACKLOG` | **Priority:** `P1` | **Dependencies:** `CHEF-013`, `CHEF-014`, `CHEF-034`, `CHEF-036`, `CHEF-046`
-- **Preliminary Acceptance Criteria:** Implement friend challenges and random matchmaking, turn-based asynchronous quiz rounds, match expiration handling, duplicate-submission idempotency, server-side match scoring, competitive rating updates, and match history. Extended time works outside ranked mode, and answers stay hidden until both players finish the round.
+- **Preliminary Acceptance Criteria:** Implement friend challenges and random matchmaking, turn-based asynchronous quiz rounds, match expiration handling, duplicate-submission idempotency, server-side match scoring, competitive rating updates, and match history. Extended time works outside ranked mode, and answers stay hidden until both players finish the round. All daily limits in [MULTIPLAYER.md](./game/MULTIPLAYER.md#applying-the-limits) hold with simultaneous settlements.
 
 ### `CHEF-018` — AI Assistant
 - **Status:** `BACKLOG` | **Priority:** `P1` | **Dependencies:** `CHEF-011`, `CHEF-012`, `CHEF-014`, `CHEF-035`
@@ -331,7 +334,7 @@ A ticket is `DONE` only when all its steps are complete.
 ### `CHEF-046` — Competitive Rating and Seasons
 - **Status:** `BACKLOG` | **Priority:** `P1` | **Stage:** Public beta | **Dependencies:** `CHEF-009`, `CHEF-035`
 - **Scope:** Elo, divisions, placement, seasons, reset, anti-abuse.
-- **Preliminary Acceptance Criteria:** All documented rating examples pass; settlement and reset run once per user.
+- **Preliminary Acceptance Criteria:** All documented rating examples pass; settlement and reset run once per user. A match is settled in the season in which it started; late results never change the next season; the documented transition example passes, also with concurrent settlements.
 - **Specification:** [COMPETITIVE_RATING.md](./game/COMPETITIVE_RATING.md)
 
 ### `CHEF-047` — Personalized Learning
@@ -361,11 +364,17 @@ A ticket is `DONE` only when all its steps are complete.
 ### `CHEF-051` — Global Mastery
 - **Status:** `BACKLOG` | **Priority:** `P1` | **Stage:** Public beta | **Dependencies:** `CHEF-014`, `CHEF-030`, `CHEF-035`
 - **Scope:** Configurable mastery track after level 50, permanent awards, cosmetic rewards, progress display.
-- **Preliminary Acceptance Criteria:** Documented thresholds pass; one XP award can cross several tiers without duplicates; a new tier needs only configuration; threshold changes and a simulated level 100 expansion remove no award and pay no XP twice; XP earned at level 50 before this ticket is counted.
+- **Preliminary Acceptance Criteria:** Documented thresholds pass; one XP award can cross several tiers without duplicates; a new tier needs only configuration; threshold changes and a simulated level 100 expansion remove no award and pay no XP twice; XP earned at level 50 before this ticket is counted. Every tenth tier grants its cosmetic once, and an expansion to level 100 leaves the next mastery threshold unchanged.
 - **Specification:** [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md)
 
 ### `CHEF-052` — Catalog Editions and Completion Achievements
 - **Status:** `BACKLOG` | **Priority:** `P1` | **Stage:** Public beta | **Dependencies:** `CHEF-015`, `CHEF-026`
 - **Scope:** Editions for regions and countries, completion and perfect achievements, current percentages.
-- **Preliminary Acceptance Criteria:** Only finalized editions pay rewards; adding recipes changes percentages but no award; `ITALIAN_CUISINE_MASTERY` and `PERFECT_ITALIAN_CUISINE_MASTERY` need all 400 recipes; another country needs only data.
+- **Preliminary Acceptance Criteria:** Only finalized editions pay rewards; adding recipes changes percentages but no award; `ITALIAN_CUISINE_MASTERY` and `PERFECT_ITALIAN_CUISINE_MASTERY` need all 400 recipes; another country needs only data. Both Italian achievements pay 500 coins and their exclusive cosmetic once.
 - **Specification:** [MASTERY_SYSTEM.md](./game/MASTERY_SYSTEM.md#8-regional-and-country-completion)
+
+### `CHEF-053` — Post-Catalog Activities
+- **Status:** `BACKLOG` | **Priority:** `P2` | **Stage:** Post-MVP | **Dependencies:** `CHEF-015`, `CHEF-047`, `CHEF-051`, `CHEF-052`
+- **Scope:** Weekly review challenges, themed quizzes, gastronomic and seasonal cooking events, advanced mastery challenges, periodic catalog expansions.
+- **Preliminary Acceptance Criteria:** Each activity is configured with dates and existing question or recipe data; rewards respect the existing limits and give no competitive advantage; earlier achievements never change. Split this ticket when the work is planned.
+- **Specification:** [ROADMAP.md](./ROADMAP.md#keeping-players-after-the-catalog)

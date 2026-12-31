@@ -53,11 +53,11 @@ The 31 functional areas are consolidated into 23 backend modules, plus the share
 | `catalog` | **Country**, Region; **CatalogEdition**, EditionRecipe; **Recipe**, **RecipeVersion**, RecipeStep, RecipeIngredient, RecipeMistake, Substitution, RecipeVariant, NutritionFacts, AllergenDeclaration, ContentSource; **Ingredient**; **CookingTechnique**; **CookingSkill**; **Equipment**; **MeasurementUnit** | Quantity, ScalingRule, Temperature, Duration, Difficulty, CostClass, RecipeCategory, LocalizedText, Provenance |
 | `quiz` | **Question**, **QuestionVersion**, QuestionRecipeLink, QuestionSkillLink, QuestionCategoryLink, AnswerOption, AnswerDefinition, Hint | QuestionType, Tolerance, SequenceStage, QuizAnswer, EvaluationResult |
 | `learning` | **LearningPath**, LessonDefinition; **LessonSession**, SessionQuestion, QuestionAttempt, HelpUsage; **RecipeProgress**; **RegionProgress**; **SkillProgress**, SkillLessonCredit; **EditionCompletion**; **QuestionMastery**; **PerformanceStat** | PrerequisiteExpression, Score, Stars, SkillRank |
-| `progression` | **PlayerProgress**, XpEntry, MasteryAward | XpAmount, Level, MasteryTier, RepetitionRate |
+| `progression` | **PlayerProgress**, XpEntry, MasteryAward, DailyXpCounter | XpAmount, Level, MasteryTier, RepetitionRate |
 | `economy` | **Wallet**, LedgerEntry; **CosmeticItem**; **Inventory**, InventoryItem; **Loadout** | CoinAmount, SourceKey, CosmeticSlot, Rarity |
 | `gamification` | **Streak**, StreakDay, StreakFreeze; **MissionDefinition**; **MissionAssignment**; **Achievement**; **UserAchievement**; **MetricCounter** | Condition, MissionTarget, LocalDate |
 | `multiplayer` | **Match**, MatchParticipant, Round, RoundQuestion, MatchAnswer; **MatchmakingTicket**; **Challenge** | MatchMode, MatchCategory, TurnDeadline |
-| `rating` | **PlayerRating**, RatingChange; **Season**, SeasonResult | Rating, Division, KFactor |
+| `rating` | **SeasonRating**, RatingChange; **Season**; **RankedSuspension** | Rating, Division, KFactor |
 | `leaderboard` | **PeriodScore**, **LeaderboardSnapshot**, SnapshotEntry, **RankingExclusion** | Metric, Period, Scope |
 | `social` | **Friendship**, **FriendRequest**, **FriendInvitation**, **UserBlock**, **QuickMessage** | FriendCode |
 | `kitchen` | **CookingSession**, SessionTimer; **RecipeCollection**; **FavoriteRecipe**; **RecipeNote**; **PersonalAdjustment**; **CookingRecord**; **RecentView**; **ShoppingList**, ShoppingItem; **Pantry**, PantryItem | TimerState, CompatibilityScore |
