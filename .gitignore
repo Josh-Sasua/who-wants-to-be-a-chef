@@ -1,0 +1,66 @@
+# Environment & local secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE & editor machine-local settings (keep shared recommendations portable)
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Frontend (Angular / Node / Ionic / Capacitor)
+node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/www/
+frontend/coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Mobile build outputs & local SDK configuration
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/local.properties
+frontend/android/captures/
+frontend/ios/App/Pods/
+frontend/ios/App/build/
+*.keystore
+*.jks
+
+# Backend (Java / Spring Boot / Maven)
+backend/target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+!**/src/main/**/target/
+!**/src/test/**/target/
+!backend/.mvn/wrapper/maven-wrapper.jar
+
+# Local database & infrastructure runtime volumes
+infra/volumes/
+infra/data/
+*.dump
+*.sql.gz
+
+# Temporary & scratch files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
