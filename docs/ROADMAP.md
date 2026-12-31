@@ -1,6 +1,6 @@
 # Development Roadmap
 
-**Current Position:** Phase 0 — Foundation (`CHEF-001` `DONE`, `CHEF-002` `DONE`, `CHEF-003` `IN_PROGRESS`).
+**Current Position:** Phase 0 — Foundation complete (`CHEF-001`, `CHEF-002`, and `CHEF-003` `DONE`); `CHEF-004` is `READY`.
 
 Detailed ticket dependencies, priorities, and acceptance criteria live in [BACKLOG.md](./BACKLOG.md).
 
@@ -26,11 +26,11 @@ flowchart LR
 
 ### Phase 0 — Assessment, Foundation & Version Control (`CHEF-001`–`CHEF-003`)
 - **Goal:** Establish a clean, portable, isolated workspace with persistent AI/developer documentation and local-identity Git initialization.
-- **Tickets:** `CHEF-001` (`DONE`), `CHEF-002` (`DONE`), `CHEF-003` (`IN_PROGRESS`).
+- **Tickets:** `CHEF-001` (`DONE`), `CHEF-002` (`DONE`), `CHEF-003` (`DONE`).
 
 ### Phase 1 — Domain Architecture, Database Design & Stack Bootstrap (`CHEF-004`–`CHEF-008`)
 - **Goal:** Finalize domain aggregates and physical PostgreSQL schema, stand up Docker Compose PostgreSQL 18 on host port `5433`, and bootstrap the Spring Boot (4.2.x preliminary; Java 21 + Maven Wrapper) and Angular 22 + Ionic 9 projects with project-scoped toolchains.
-- **Tickets:** `CHEF-004`, `CHEF-005`, `CHEF-006`, `CHEF-007`, `CHEF-008`.
+- **Tickets:** `CHEF-004` (`READY`), `CHEF-005`, `CHEF-006`, `CHEF-007`, `CHEF-008`.
 
 ### Phase 2 — Core Platform: Auth, Profiles, Recipe Book & i18n (`CHEF-009`–`CHEF-012`)
 - **Goal:** Deliver guest + registered user flows (including seamless guest progress migration), user profiles, full bilingual (`it`/`en`) localization infrastructure, and the searchable, portion-adjustable interactive Recipe Book.

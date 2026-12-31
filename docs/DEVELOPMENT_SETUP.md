@@ -49,7 +49,22 @@ Many developer machines already run a host PostgreSQL service on port `5432`.
 ## 5. Multi-Machine Onboarding Sequence (Once Bootstrapped)
 
 1. Clone the repository into a short path without spaces (e.g., `C:\dev\who-wants-to-be-a-chef` on Windows or `~/dev/who-wants-to-be-a-chef` on macOS/Linux) to avoid Windows `MAX_PATH` issues.
-2. Verify local Git identity (`git config --local user.name` / `user.email`).
+2. Set and verify the local Git identity (`git config --local user.name` / `user.email`). If several GitHub accounts are stored on the machine, select one for this repository only: `git config --local credential.https://github.com.username <github-username>`.
 3. Copy `.env.example` to `.env` and adjust local-only values if needed.
 4. Install recommended VS Code extensions prompted from [`.vscode/extensions.json`](../.vscode/extensions.json).
 5. Configure untracked `.vscode/settings.json` (if needed on that machine) to point integrated terminals/Java tooling at local JDK 21 and Node 24 LTS binaries without touching OS-wide settings.
+
+---
+
+## 6. Git Workflow
+
+| Branch | Purpose |
+|---|---|
+| `main` | Stable releases |
+| `develop` | Integration branch |
+| `features/CHEF-XXX` | Feature development |
+| `fixes/CHEF-XXX` | Bug fixes |
+| `releases/X.Y.Z` | Release preparation |
+
+- Use [Conventional Commits](https://www.conventionalcommits.org/) in English, for example `feat(quiz): add answer evaluation` or `docs: update roadmap`.
+- Do not force-push or rewrite the history of `main` or `develop`.

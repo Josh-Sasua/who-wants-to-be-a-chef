@@ -1,7 +1,7 @@
 # Who Wants to Be a Chef?
 
 - **Project Identifier:** `who-wants-to-be-a-chef`
-- **Current Phase:** Phase 0 — Foundation & Persistent Documentation (`CHEF-002` done, `CHEF-003` in progress; no application code implemented yet)
+- **Current Phase:** Phase 0 — Foundation & Persistent Documentation (`CHEF-001` to `CHEF-003` done, `CHEF-004` ready; no application code implemented yet)
 
 **Who Wants to Be a Chef?** is a mobile-first gamified cooking education application and interactive recipe book targeting **Android** (primary), **Web** (secondary), and **iOS** (future). Users learn culinary fundamentals through interactive quizzes, guided step-by-step recipes, structured regional progression, and asynchronous 1v1 competition.
 

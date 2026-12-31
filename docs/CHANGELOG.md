@@ -6,9 +6,10 @@ All notable architectural, documentation, and implementation milestones for **Wh
 
 ## [Unreleased]
 
-### Changed — `CHEF-003` (2026-12-31, In Progress)
-- Initialized the local Git repository on `main`, configured a repository-local identity, and created the initial foundation commit (no remote or push yet).
-- Recorded that the target GitHub repository is public.
+### Changed — `CHEF-003` (2026-12-31, Done)
+- Initialized the local Git repository on `main`, configured a repository-local identity, and created the initial foundation commit.
+- Configured the public GitHub repository as `origin` and published `main` and `develop`.
+- Documented the Git branching strategy and Conventional Commits in [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md#6-git-workflow).
 - Corrected `ADR-006`: removed offline and permanent zero-cost guarantees; core functionality works without generative AI, online features require backend connectivity, and offline recipe access is a future enhancement.
 - Corrected `ADR-002`: architecture remains accepted; the exact Spring Boot version is preliminary until `CHEF-006`.
 - Aligned affected documents with both corrections and marked `CHEF-002` as `DONE`.

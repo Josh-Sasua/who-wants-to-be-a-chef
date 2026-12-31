@@ -11,8 +11,8 @@
 |---|---|---|---|---|
 | `CHEF-001` | Development Environment Assessment | P0 | `DONE` | — |
 | `CHEF-002` | Project Foundation and Documentation | P0 | `DONE` | `CHEF-001` |
-| `CHEF-003` | Git Repository Initialization | P0 | `IN_PROGRESS` | `CHEF-002` |
-| `CHEF-004` | Architecture and Domain Modeling | P0 | `BACKLOG` | `CHEF-002`, `CHEF-003` |
+| `CHEF-003` | Git Repository Initialization | P0 | `DONE` | `CHEF-002` |
+| `CHEF-004` | Architecture and Domain Modeling | P0 | `READY` | `CHEF-002`, `CHEF-003` |
 | `CHEF-005` | Database Design | P0 | `BACKLOG` | `CHEF-004` |
 | `CHEF-006` | Backend Bootstrap | P0 | `BACKLOG` | `CHEF-004`, `CHEF-005` |
 | `CHEF-007` | Frontend Bootstrap | P0 | `BACKLOG` | `CHEF-004` |
@@ -46,11 +46,11 @@
 - **Acceptance Criteria:** Isolated monorepo directories created; root portable configs (`.gitignore`, `.gitattributes`, `.editorconfig`, `.env.example`, `.vscode/extensions.json`) generated; persistent Copilot instructions and all 23 `docs/` files populated without placeholders, secrets, Git init, or global tool changes.
 
 ### `CHEF-003` — Git Repository Initialization
-- **Status:** `IN_PROGRESS` *(Phase 2: local identity and initial commit; remote and push pending)* | **Priority:** `P0` | **Dependencies:** `CHEF-002`
+- **Status:** `DONE` | **Priority:** `P0` | **Dependencies:** `CHEF-002`
 - **Preliminary Acceptance Criteria:** Initialize local Git repository in `who-wants-to-be-a-chef`; configure **repository-local** `user.name` and `user.email` without modifying global Git config; verify `.gitignore`/`.gitattributes` rules; create clean initial commit (and remote binding only if explicitly requested by owner).
 
 ### `CHEF-004` — Architecture and Domain Modeling
-- **Status:** `BACKLOG` | **Priority:** `P0` | **Dependencies:** `CHEF-002`, `CHEF-003`
+- **Status:** `READY` | **Priority:** `P0` | **Dependencies:** `CHEF-002`, `CHEF-003`
 - **Preliminary Acceptance Criteria:** Finalize bounded-context interfaces, domain aggregates, XP/mastery progression formulas, competitive rating math, streak timezone policy, and polymorphic quiz question contracts; record updates in `ARCHITECTURE.md`, `GAME_MECHANICS.md`, and `DECISIONS.md`.
 
 ### `CHEF-005` — Database Design

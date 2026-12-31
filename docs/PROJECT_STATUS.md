@@ -2,7 +2,7 @@
 
 - **Last Updated:** 2026-12-31
 - **Current Phase:** Phase 0 — Project Foundation & Persistent Documentation
-- **Overall Implementation Progress:** Foundation & documentation complete (`CHEF-002` `DONE`); Git initialization in progress (`CHEF-003`); **0% application runtime code implemented**.
+- **Overall Implementation Progress:** Foundation, documentation, and Git setup complete (`CHEF-001` to `CHEF-003` `DONE`); **0% application runtime code implemented**.
 
 ---
 
@@ -12,8 +12,9 @@
 |---|---|---|
 | `CHEF-001` | Development Environment Assessment (read-only audit) | `DONE` |
 | `CHEF-002` | Project Foundation, Architecture & Persistent Documentation | `DONE` |
-| `CHEF-003` | Git Repository Initialization (repo-local identity) | `IN_PROGRESS` *(Phase 2: initial local commit; remote and push pending)* |
-| `CHEF-004`–`CHEF-023` | Domain modeling, DB, Backend/Frontend bootstrap, Features, Content, Android, Release | `BACKLOG` |
+| `CHEF-003` | Git Repository Initialization (repo-local identity) | `DONE` |
+| `CHEF-004` | Architecture and Domain Modeling | `READY` |
+| `CHEF-005`–`CHEF-023` | DB, Backend/Frontend bootstrap, Features, Content, Android, Release | `BACKLOG` |
 
 Full backlog and dependencies: [BACKLOG.md](./BACKLOG.md).
 
@@ -26,10 +27,9 @@ Full backlog and dependencies: [BACKLOG.md](./BACKLOG.md).
 - Portable root configuration files ([`README.md`](../README.md), [`.gitignore`](../.gitignore), [`.gitattributes`](../.gitattributes), [`.editorconfig`](../.editorconfig), [`.env.example`](../.env.example)) and VS Code extension recommendations ([`.vscode/extensions.json`](../.vscode/extensions.json)).
 - Persistent AI agent instruction system ([`.github/copilot-instructions.md`](../.github/copilot-instructions.md) and 5 path-scoped `.github/instructions/*.instructions.md` files).
 - Complete 23-document specification and governance suite in `docs/`.
-- Local Git repository on `main` with a repository-local identity and the initial foundation commit; no remote configured, nothing pushed.
+- Public GitHub repository with `main` and `develop` published; workflow defined in [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md#6-git-workflow).
 
 ### Planned (Not Yet Implemented)
-- Remote setup and first push to the public GitHub repository (remainder of `CHEF-003`).
 - Detailed domain & physical schema specifications (`CHEF-004`, `CHEF-005`).
 - Spring Boot (4.2.x preliminary) / Java 21 backend (`CHEF-006`), Angular 22 / Ionic 9 frontend (`CHEF-007`), and Docker Compose PostgreSQL 18 on port `5433` (`CHEF-008`).
 - All product modules (`CHEF-009`–`CHEF-018`), original brand/mascot assets (`CHEF-019`), 400 Italian recipes & ~6,000 localized quiz questions (`CHEF-020`), Android packaging (`CHEF-021`), deployment (`CHEF-022`), and Google Play release (`CHEF-023`).
